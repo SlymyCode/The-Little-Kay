@@ -17,7 +17,6 @@ const FRONT := "pixel_perfect_front"
 const TRAIL_INTERVAL: float = 0.05
 const MOVING_SPEED: float = 20.0
 const MIN_LANDING_SPEED: float = 110.0
-const FEET := Vector2(0, 15)
 
 static var _pixel_texture: Texture2D
 static var _heart_texture: Texture2D
@@ -40,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	_update_speed_fx(delta)
 
 func _update_speed_fx(delta: float) -> void:
-	var running: bool = player.speed_boost_timer > 0.0 and absf(player.velocity.x) > MOVING_SPEED
+	var running: bool = player.effects.speed_boost_timer > 0.0 and absf(player.velocity.x) > MOVING_SPEED
 	if running:
 		_trail_timer -= delta
 		if _trail_timer <= 0.0:
@@ -73,16 +72,13 @@ func _flash_white() -> void:
 static func pickup_burst(host: Node, pos: Vector2, colors: Array[Color]) -> void:
 	spawn(host, pos, colors, 12, 0.45, Vector2(30, 70), Vector2.UP, 180.0, Vector2.ZERO, Vector2(1, 2), 60.0, null, FRONT)
 
-func _feet() -> Vector2:
-	return player.global_position + FEET
-
 static func spawn(host: Node, pos: Vector2, colors: Array[Color], amount: int, lifetime: float, speed: Vector2,
 		direction: Vector2, spread: float, gravity: Vector2, size: Vector2, damping: float,
 		texture: Texture2D, group: String) -> CPUParticles2D:
 	var particles := _make(colors, amount, lifetime, speed, direction, spread, gravity, size, damping, texture)
 	host.add_child(particles)
 	particles.global_position = pos.round()
-	Events.add_to_group.emit(particles, group)
+	Events.pixel_perfect_requested.emit(particles, group)
 	particles.emitting = true
 	return particles
 

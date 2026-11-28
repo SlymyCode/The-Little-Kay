@@ -1,7 +1,7 @@
 class_name AfterImage
 extends Sprite2D
 
-const SILHOUETTE := preload("res://shaders&effects/silhouette.gdshader")
+const SILHOUETTE := preload("res://effects/silhouette.gdshader")
 const ALPHA_STEPS: Array[float] = [0.6, 0.38, 0.18]
 
 static var _material: ShaderMaterial

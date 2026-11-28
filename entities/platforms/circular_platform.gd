@@ -1,16 +1,15 @@
 @tool
 class_name CircularPlatform
 extends MovingPlatform
-## Moves around a circle. The node is placed where the platform starts;
-## the center of the circle is worked out from `start_angle`.
+## Da vueltas en un círculo. El nodo se pone donde arranca la plataforma;
+## el centro del círculo sale de `start_angle`.
 
 @export_group("Path")
-## Radius of the circle.
 @export_range(1, 500, 1, "or_greater", "suffix:px") var radius: float = 48.0:
 	set(value):
 		radius = value
 		queue_redraw()
-## Where the platform starts, seen from the center: 0 right, 90 down, 180 left, -90 up.
+## Dónde arranca, visto desde el centro: 0 derecha, 90 abajo, 180 izquierda, -90 arriba.
 @export_range(-180, 180, 1, "suffix:°") var start_angle: float = 180.0:
 	set(value):
 		start_angle = value
@@ -22,7 +21,7 @@ func _offset_at(time_moving: float) -> Vector2:
 	if radius <= 0.0:
 		return Vector2.ZERO
 	var start := deg_to_rad(start_angle)
-	var angle := start + (1.0 if clockwise else -1.0) * time_moving * speed / radius # speed is along the arc
+	var angle := start + (1.0 if clockwise else -1.0) * time_moving * speed / radius # speed es a lo largo del arco
 	return (Vector2.from_angle(angle) - Vector2.from_angle(start)) * radius
 
 

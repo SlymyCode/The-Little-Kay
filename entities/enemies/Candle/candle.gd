@@ -36,13 +36,15 @@ func _transition(to_awake: bool) -> void:
 	transitioning = false
 
 func die () -> void:
+	if dying: # puede chocar y recibir un golpe al mismo tiempo
+		return
+	dying = true
+	dead = true
 	damage_particles.emitting = true
 	damage_particles.reparent(get_tree().root)
-	Events.add_to_group.emit(damage_particles, "pixel_perfect_front")
-	await get_tree().create_timer(0.02).timeout
-	queue_free()
-	await damage_particles.finished
-	damage_particles.queue_free()
+	Events.pixel_perfect_requested.emit(damage_particles, "pixel_perfect_front")
+	damage_particles.finished.connect(damage_particles.queue_free)
+	super() # y se desintegra como los demás
 
 func _on_awakening_area_body_entered(body: Node2D) -> void:
 	if body is Player:

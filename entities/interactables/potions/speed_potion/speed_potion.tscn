@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://caxe6vmjkbk8x"]
 
-[ext_resource type="Shader" uid="uid://cniqo4dxtutaw" path="res://shaders&effects/shine.gdshader" id="1_7x6r5"]
+[ext_resource type="Shader" uid="uid://cniqo4dxtutaw" path="res://effects/shine.gdshader" id="1_7x6r5"]
 [ext_resource type="Script" uid="uid://dbppck6da18ic" path="res://entities/interactables/potions/speed_potion/speed_potion.gd" id="2_0hcp6"]
 [ext_resource type="Texture2D" uid="uid://b252s7h0xj5if" path="res://entities/interactables/potions/speed_potion/sprites/speedpotion.png" id="3_0hcp6"]
 

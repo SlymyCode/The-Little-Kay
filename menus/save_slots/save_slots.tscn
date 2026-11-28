@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menus/save_slots/save_slots.gd" id="1_slots"]
+[ext_resource type="PackedScene" path="res://menus/save_slots/save_slot_button.tscn" id="2_slot"]
+[ext_resource type="Texture2D" path="res://menus/images/delete_icon.png" id="3_delete"]
+[ext_resource type="Script" path="res://menus/save_slots/delete_slot_button.gd" id="4_delete"]
+[ext_resource type="Theme" uid="uid://dkelvhuw43u8a" path="res://menus/styles/parchment_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://sn78epswd2xh" path="res://menus/images/bg.png" id="3_bg"]
+[ext_resource type="Texture2D" uid="uid://dkj27tvugpmt4" path="res://menus/images/pergamino.png" id="4_scroll"]
+[ext_resource type="Script" uid="uid://diwddgkexcd3u" path="res://menus/common/back_button.gd" id="18_back"]
+[ext_resource type="Texture2D" uid="uid://db1wox64nvt1u" path="res://menus/images/buttons/btnVolver.png" id="19_back"]
+
+[node name="SaveSlots" type="Control" node_paths=PackedStringArray("slots", "delete_buttons", "back_button")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 180.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_slots")
+slots = [NodePath("Content/Slots/Row1/Slot1"), NodePath("Content/Slots/Row2/Slot2"), NodePath("Content/Slots/Row3/Slot3")]
+delete_buttons = [NodePath("Content/Slots/Row1/Delete1"), NodePath("Content/Slots/Row2/Delete2"), NodePath("Content/Slots/Row3/Delete3")]
+back_button = NodePath("ButtonBack")
+
+[node name="BG" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("3_bg")
+
+[node name="Parchment" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 18.0
+offset_right = 264.0
+offset_bottom = 154.0
+texture = ExtResource("4_scroll")
+patch_margin_left = 20
+patch_margin_top = 18
+patch_margin_right = 20
+patch_margin_bottom = 16
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 33.0
+offset_right = 244.0
+offset_bottom = 139.0
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Slots" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Row1" type="HBoxContainer" parent="Content/Slots"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Slot1" parent="Content/Slots/Row1" instance=ExtResource("2_slot")]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath("../Delete1")
+
+[node name="Delete1" type="Button" parent="Content/Slots/Row1"]
+custom_minimum_size = Vector2(15, 25)
+layout_mode = 2
+focus_neighbor_left = NodePath("../Slot1")
+focus_neighbor_right = NodePath(".")
+theme_type_variation = &"SaveSlotDelete"
+icon = ExtResource("3_delete")
+icon_alignment = 1
+script = ExtResource("4_delete")
+
+[node name="Row2" type="HBoxContainer" parent="Content/Slots"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Slot2" parent="Content/Slots/Row2" instance=ExtResource("2_slot")]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath("../Delete2")
+
+[node name="Delete2" type="Button" parent="Content/Slots/Row2"]
+custom_minimum_size = Vector2(15, 25)
+layout_mode = 2
+focus_neighbor_left = NodePath("../Slot2")
+focus_neighbor_right = NodePath(".")
+theme_type_variation = &"SaveSlotDelete"
+icon = ExtResource("3_delete")
+icon_alignment = 1
+script = ExtResource("4_delete")
+
+[node name="Row3" type="HBoxContainer" parent="Content/Slots"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Slot3" parent="Content/Slots/Row3" instance=ExtResource("2_slot")]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath("../Delete3")
+
+[node name="Delete3" type="Button" parent="Content/Slots/Row3"]
+custom_minimum_size = Vector2(15, 25)
+layout_mode = 2
+focus_neighbor_left = NodePath("../Slot3")
+focus_neighbor_right = NodePath(".")
+theme_type_variation = &"SaveSlotDelete"
+icon = ExtResource("3_delete")
+icon_alignment = 1
+script = ExtResource("4_delete")
+
+[node name="ButtonBack" type="TextureButton" parent="." node_paths=PackedStringArray("menu")]
+process_mode = 3
+layout_mode = 0
+offset_left = 137.0
+offset_top = 157.0
+offset_right = 184.0
+offset_bottom = 172.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+texture_normal = ExtResource("19_back")
+script = ExtResource("18_back")
+menu = NodePath("..")

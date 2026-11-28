@@ -25,13 +25,13 @@ func shake(strength: float, duration: float) -> void:
 	shake_duration = duration
 	shake_time = duration
 
-# Stops following the player (falling into the void)
+# Deja de seguir al player (al caer al vacío)
 func freeze() -> void:
 	var frozen_position := global_position
 	top_level = true
 	global_position = frozen_position
 
-# After the player is teleported: follow again and jump straight to the new spot
+# Después de teletransportar al player: lo vuelve a seguir y salta directo al lugar nuevo
 func follow_again() -> void:
 	top_level = false
 	position = Vector2.ZERO

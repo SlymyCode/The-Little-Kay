@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://entities/decor/sprites/bracket_front.png" id="1_bracket"]
-[ext_resource type="PackedScene" uid="uid://bxgvskyvq2l36" path="res://entities/enemies/Candle/candle.tscn" id="2_candle"]
+[ext_resource type="PackedScene" uid="uid://bxgvskyvq2l36" path="res://entities/enemies/candle/candle.tscn" id="2_candle"]
 
 [node name="CandleOnBracket" type="Node2D"]
 

@@ -2,6 +2,8 @@ class_name Enemy
 extends CharacterBody2D
 
 @export var max_health: int = 3
+## Lo que tarda en deshacerse cuando muere.
+@export_range(0.1, 3.0, 0.05, "suffix:s") var death_time: float = 0.55
 
 var health: int
 var dead: bool = false
@@ -35,5 +37,25 @@ func take_damage(amount: int) -> void:
 
 func die() -> void:
 	set_physics_process(false)
-	await get_tree().create_timer(0.1).timeout
-	queue_free()
+	set_deferred("collision_layer", 0) # el player no le puede volver a pegar mientras se deshace
+	for child in get_children():
+		if child is Area2D: # y ya no lastima
+			child.set_deferred("monitoring", false)
+			child.set_deferred("monitorable", false)
+		elif child is AnimationPlayer:
+			child.pause() # se deshace en el frame en que murió
+
+	var sprite := _main_sprite()
+	if not sprite:
+		queue_free()
+		return
+	var disintegration := Disintegration.new()
+	add_child(disintegration)
+	disintegration.finished.connect(queue_free)
+	disintegration.start(sprite, death_time)
+
+func _main_sprite() -> Sprite2D:
+	for child in get_children():
+		if child is Sprite2D:
+			return child
+	return find_child("*Sprite*", true, false) as Sprite2D # la mortar plant lo tiene adentro de Pivot

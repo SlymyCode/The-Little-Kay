@@ -9,7 +9,7 @@ signal level_loaded(index: int)
 @export var fade_duration: float = 1
 @export var hazard_fade_duration: float = 0.2
 
-var main_menu_scene: String = "res://menus/main menu/main_menu.tscn"
+var main_menu_scene: String = "res://menus/main_menu/main_menu.tscn"
 @export var fading_rect: ColorRect
 
 @export_group("Level counter")
@@ -32,14 +32,15 @@ func _ready() -> void:
 	Events.player_died.connect(restart_level.bind(true))
 	Events.player_fell.connect(restart_level.bind(false))
 	Events.hazard_respawn.connect(teleport_to_checkpoint)
-	SaveManager.save_game_notification.connect(guardar_partida)
+	SaveManager.save_game_notification.connect(save_game_data)
 
-	if SaveManager.pending_load:
-		SaveManager.pending_load = false
-		cargar_partida.call_deferred(SaveManager.read_save())
+	if SaveManager.slot_to_load >= 0:
+		load_game_data.call_deferred(SaveManager.read_slot(SaveManager.slot_to_load))
+		SaveManager.slot_to_load = -1
 	else:
-		CorasPotion.reset_collected()
+		HeartPotion.reset_collected()
 		change_level.call_deferred(start_level)
+		level_loaded.connect(func(_index): SaveManager.save_game(), CONNECT_ONE_SHOT) # así la partida nueva aparece en su slot
 
 func next_level() -> void:
 	if current_index + 1 < levels.size():
@@ -103,7 +104,7 @@ func change_level(index: int, from_checkpoint: bool = false) -> void:
 	else:
 		await get_tree().create_timer(maxf(1.2, counter_time)).timeout
 
-	AudioManager.speed_up_music() # if the player died, the music comes back as the level appears
+	AudioManager.speed_up_music() # si el player murió, la música vuelve cuando aparece el nivel
 	var tween = create_tween()
 	tween.tween_property(fading_rect, "modulate", Color.TRANSPARENT, fade_duration)
 	await tween.finished
@@ -144,10 +145,10 @@ func _show_level_counter(first_level: bool, previous_index: int, index: int) -> 
 		return 0.0
 	return level_counter.play(previous_index + counter_first_number, number)
 
-func guardar_partida(save_dict: Dictionary) -> void:
+func save_game_data(save_dict: Dictionary) -> void:
 	save_dict["game"] = {
 		"level_index": current_index,
-		"collected_hearts": CorasPotion.collected.keys(),
+		"collected_hearts": HeartPotion.collected.keys(),
 	}
 	save_dict["player"] = {
 		"max_hp": player.max_hp,
@@ -157,7 +158,7 @@ func guardar_partida(save_dict: Dictionary) -> void:
 		"respawn_y": player.last_respawn_pos.y,
 	}
 
-func cargar_partida(save_dict: Dictionary) -> void:
+func load_game_data(save_dict: Dictionary) -> void:
 	var index: int = int(save_dict.get("game", {}).get("level_index", start_level))
 	if index < 0 or index >= levels.size():
 		index = start_level
@@ -169,9 +170,9 @@ func cargar_partida(save_dict: Dictionary) -> void:
 		player.max_hp = saved_max_hp
 		Events.max_health_updated.emit(player.max_hp)
 
-	CorasPotion.collected.clear()
+	HeartPotion.collected.clear()
 	for id in save_dict.get("game", {}).get("collected_hearts", []):
-		CorasPotion.collected[str(id)] = true
+		HeartPotion.collected[str(id)] = true
 
 	player.current_hp = clampi(int(data.get("hp", player.max_hp)), 1, player.max_hp)
 	player.energy = clampi(int(data.get("energy", 0)), 0, player.max_energy)

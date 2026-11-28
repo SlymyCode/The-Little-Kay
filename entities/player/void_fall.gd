@@ -1,12 +1,12 @@
 extends State
 
-# Fell into a void zone: the camera stays where it was, the screen goes black
-# and the level restarts from the very start (no checkpoints).
+# Cayó en una zona void: la cámara se queda donde estaba, la pantalla se pone negra
+# y el nivel arranca de cero (sin checkpoints).
 
 func enter() -> void:
 	AudioManager.slow_down_music()
 	player.reset_energy()
-	player.clear_boosts()
+	player.effects.clear()
 	player.invincibility_timer = 99.0
 	player.cancel_repair()
 	player.player_animator.play("fall", -1, 1.5)

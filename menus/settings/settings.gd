@@ -1,6 +1,6 @@
 extends Control
-## Settings menu. Every change is applied right away and saved on its own: the next time the
-## game starts, the settings are the way the player left them.
+## Menú de settings. Cada cambio se aplica al toque y se guarda solo: la próxima vez que
+## arranca el juego queda todo como lo dejó el player.
 
 const RESOLUTIONS: Array[Vector2i] = [
 	Vector2i(640, 360),
@@ -13,7 +13,7 @@ const RESOLUTIONS: Array[Vector2i] = [
 	Vector2i(3840, 2160),
 ]
 const DEFAULT_RESOLUTION := 3 # 1600 x 900
-const SAVE_DELAY := 0.5 # waits for the player to stop moving a slider before writing the file
+const SAVE_DELAY := 0.5 # espera a que el player deje de mover el slider antes de escribir el archivo
 
 @export var sfx_slider: MenuSlider
 @export var music_slider: MenuSlider
@@ -26,12 +26,12 @@ var _save_timer := Timer.new()
 func _ready() -> void:
 	for res in RESOLUTIONS:
 		resolution_option.add_item("%d x %d" % [res.x, res.y])
-	# the list opens in its own window, which doesn't use the project's pixel-art filter
+	# la lista se abre en su propia ventana, que no usa el filtro pixel art del proyecto
 	resolution_option.get_popup().canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 
 	_load_settings()
 
-	# connected after loading, so setting the saved values doesn't save them again
+	# se conecta después de cargar, así poner los valores guardados no los vuelve a guardar
 	sfx_slider.value_changed.connect(_on_volume_changed.bind("SFX"))
 	music_slider.value_changed.connect(_on_volume_changed.bind("Music"))
 	fullscreen_button.toggled.connect(_on_fullscreen_toggled)
@@ -91,9 +91,9 @@ func _on_resolution_selected(_index: int) -> void:
 
 func _on_visibility_changed() -> void:
 	if is_visible_in_tree():
-		sfx_slider.grab_focus_silent.call_deferred()
+		MenuUI.grab_focus_silent.call_deferred(sfx_slider)
 	elif not _save_timer.is_stopped():
-		_save_settings() # closed before the delay ended: save now
+		_save_settings() # se cerró antes de que termine el delay: se guarda ya
 
 
 func _set_volume(bus_name: String, value: float) -> void:
@@ -110,8 +110,8 @@ func _apply_window_mode() -> void:
 		return
 	if window.mode != Window.MODE_WINDOWED:
 		window.mode = Window.MODE_WINDOWED
-		await get_tree().process_frame # the window has to leave fullscreen before it can be resized
+		await get_tree().process_frame # la ventana tiene que salir de pantalla completa antes de poder cambiarle el tamaño
 	var size := RESOLUTIONS[resolution_option.selected]
-	if window.size != size: # don't move a window that already has the right size
+	if window.size != size: # no mover una ventana que ya tiene el tamaño justo
 		window.size = size
 		window.move_to_center()

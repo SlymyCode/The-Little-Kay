@@ -1,41 +1,40 @@
 @tool
 class_name SpikeHazard
 extends Area2D
-## Shared by all the spikes: damage, knockback and the "array" (a row of spikes to one side).
-## The node origin is at the bottom center of the first spike, so it can be placed on top of the floor.
-## Rotate the node to put spikes on walls or ceilings.
+## Lo que comparten todos los pinchos: daño, empuje y el "array" (una fila de pinchos hacia un costado).
+## El origen del nodo está abajo al medio del primer pincho, así se puede poner arriba del piso.
+## Para ponerlos en paredes o techos rotá el nodo.
 
 enum ArrayDirection { RIGHT, LEFT }
 
-const MIN_PUSH_SPEED := 10.0 # below this the player counts as standing still
+const MIN_PUSH_SPEED := 10.0 # por debajo de esto el player cuenta como quieto
 
 @export_group("Damage")
-## Hp the player loses.
 @export var damage: int = 1
-## Force of the push. The player is pushed away from where he came from.
+## Fuerza del empuje. Lo empuja para el lado contrario de donde venía.
 @export_range(0, 400, 1, "or_greater") var knockback_strength: float = 120.0
 @export_range(0.0, 1.0, 0.01, "or_greater", "suffix:s") var knockback_time: float = 0.12
-## On: instead of pushing the player, works like a HAZARD fall zone: he loses `damage` hp,
-## the screen blinks black and he goes back to the last checkpoint. Knockback is ignored.
+## Activado: en vez de empujar funciona como una fall zone HAZARD: pierde `damage` de vida,
+## la pantalla parpadea en negro y vuelve al último checkpoint. El knockback no se usa.
 @export var hazard_respawn := false
 
 @export_group("Array")
-## How many spikes in a row, counting this one.
+## Cuántos pinchos en fila, contando este.
 @export_range(1, 256) var array_count: int = 1:
 	set(value):
 		array_count = value
 		_on_array_changed()
-## Side of this node where the extra spikes are added.
+## Para qué lado de este nodo se agregan los otros pinchos.
 @export var array_direction := ArrayDirection.RIGHT:
 	set(value):
 		array_direction = value
 		_on_array_changed()
 
-## Called when the array settings change (also while loading). Subclasses update their visuals.
+## Se llama cuando cambian los ajustes del array (también al cargar). Cada subclase actualiza lo visual.
 func _on_array_changed() -> void:
 	pass
 
-## The player whose hurtbox overlaps `zone`, if any.
+## El player cuyo hurtbox toca `zone`, si hay alguno.
 func find_player(zone: Area2D) -> Player:
 	for area in zone.get_overlapping_areas():
 		if area.is_in_group("player_hurtbox"):
@@ -43,8 +42,8 @@ func find_player(zone: Area2D) -> Player:
 	return null
 
 
-## Hurts the player if he is touching the spikes. Call it every physics frame:
-## the player's invincibility stops it from hitting him again right away.
+## Lastima al player si está tocando los pinchos. Hay que llamarla cada physics frame:
+## la invencibilidad del player hace que no le vuelva a pegar enseguida.
 func hurt_player() -> void:
 	var player := find_player(self)
 	if player == null or player.is_dying():
@@ -56,8 +55,8 @@ func hurt_player() -> void:
 	player.receive_damage(damage)
 
 
-# Opposite to where the player was heading. If he was standing still, or moving away from the
-# spikes (they came out under him), they push him out the way they are facing.
+# Para el lado contrario a donde iba el player. Si estaba quieto o se estaba alejando de los
+# pinchos (le salieron abajo), lo empujan para donde apuntan.
 func _push_direction(player: Player) -> Vector2:
 	var facing := -global_transform.y.normalized()
 	var back := -player.velocity.normalized()

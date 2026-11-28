@@ -4,10 +4,8 @@
 [ext_resource type="Theme" uid="uid://dkelvhuw43u8a" path="res://menus/styles/parchment_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" uid="uid://sn78epswd2xh" path="res://menus/images/bg.png" id="3_bg"]
 [ext_resource type="Texture2D" uid="uid://dkj27tvugpmt4" path="res://menus/images/pergamino.png" id="4_scroll"]
-[ext_resource type="Script" uid="uid://diwddgkexcd3u" path="res://menus/botones duplicados/back.gd" id="5_back"]
-[ext_resource type="Texture2D" uid="uid://cgqp0wqhxdxm6" path="res://menus/images/Buttons/volver_settings.png" id="6_back"]
-[ext_resource type="Texture2D" uid="uid://hi4367ej8j71" path="res://menus/images/Buttons/volver_settings_hover.png" id="7_back_hover"]
-[ext_resource type="Texture2D" uid="uid://cxp8r7je1sq2v" path="res://menus/images/Buttons/volver_settings_pressed.png" id="8_back_pressed"]
+[ext_resource type="Script" uid="uid://diwddgkexcd3u" path="res://menus/common/back_button.gd" id="5_back"]
+[ext_resource type="Texture2D" uid="uid://db1wox64nvt1u" path="res://menus/images/buttons/btnVolver.png" id="6_back"]
 
 [node name="Credits" type="Control" unique_id=1826613662 node_paths=PackedStringArray("button_back")]
 layout_mode = 3
@@ -34,9 +32,9 @@ offset_top = 14.0
 offset_right = 308.0
 offset_bottom = 152.0
 texture = ExtResource("4_scroll")
-patch_margin_left = 22
+patch_margin_left = 27
 patch_margin_top = 18
-patch_margin_right = 20
+patch_margin_right = 25
 patch_margin_bottom = 16
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
@@ -151,10 +149,10 @@ text = "Santiago Arce"
 [node name="ButtonBack" type="TextureButton" parent="." unique_id=1209148097 node_paths=PackedStringArray("menu")]
 process_mode = 3
 layout_mode = 0
-offset_left = 139.0
-offset_top = 156.0
-offset_right = 182.0
-offset_bottom = 169.0
+offset_left = 137.0
+offset_top = 155.0
+offset_right = 184.0
+offset_bottom = 170.0
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
@@ -162,5 +160,3 @@ focus_neighbor_bottom = NodePath(".")
 texture_normal = ExtResource("6_back")
 script = ExtResource("5_back")
 menu = NodePath("..")
-hover_texture = ExtResource("7_back_hover")
-down_texture = ExtResource("8_back_pressed")

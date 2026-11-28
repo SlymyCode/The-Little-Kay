@@ -19,11 +19,8 @@ class_name Player
 @export var hit_shake_strength: float = 3.0
 @export var hit_shake_duration: float = 0.25
 
-const POTION_TINT := Color(4.0, 2.0, 0.8) # sprite color while the invincibility potion is active
-const POTION_WARNING_TIME := 1.5 # the blink gets faster when this much time is left
-
 @export_group("Potions")
-@export var max_hp_limit: int = 8 # the heart potion stops adding hearts here (it only heals)
+@export var max_hp_limit: int = 8 # la poción de corazón deja de sumar corazones acá (solo cura)
 
 @export_group("Components")
 @export var state_machine: StateMachine
@@ -46,20 +43,10 @@ var last_respawn_pos: Vector2
 var time_repairing: float = 0
 var knockback: Vector2 = Vector2.ZERO
 var knockback_timer: float = 0
-var invincibility_timer: float = 0 # i-frames after a hit, and lock used by the Dead / Hazard / door states
+var invincibility_timer: float = 0 # i-frames después de un golpe, y también traba para los estados Dead / Hazard / puerta
 
-# Potion state (runtime only, not exported)
-var speed_multiplier: float = 1.0
-var speed_boost_timer: float = 0.0
-var jump_multiplier: float = 1.0
-var jump_boost_timer: float = 0.0
-var invincibility_potion_timer: float = 0.0 # its own timer: the states above overwrite invincibility_timer
-# total time of the last potion of each kind: the HUD needs it to draw the time bar
-var speed_boost_total: float = 0.0
-var jump_boost_total: float = 0.0
-var invincibility_potion_total: float = 0.0
+var effects: StatusEffects # pociones y ralentización
 var potion_fx: PotionFx
-var _potion_blink: float = 0.0
 var colliding_with_ceiling: bool = false
 var flash_active: bool = false
 var flash_id: int = 0
@@ -75,12 +62,15 @@ var can_turn: bool = true
 var energy: int = 0
 var current_exit: Exit
 
-# attack/parry cannot be used
+# estados en los que no se puede atacar ni hacer parry
 const BUSY_STATES: Array[String] = ["Attack", "Parry", "Knockback", "Dead", "VoidFall", "Hazard", "EnterDoor"]
 const DYING_STATES: Array[String] = ["Dead", "VoidFall", "Hazard", "EnterDoor"]
 
 func _ready() -> void:
-	add_to_group("player") # the HUD finds the player through this group
+	add_to_group("player") # el HUD encuentra al player con este grupo
+	effects = StatusEffects.new()
+	effects.sprite = player_sprites
+	add_child(effects)
 	potion_fx = PotionFx.new()
 	add_child(potion_fx)
 	current_hp = max_hp
@@ -90,19 +80,17 @@ func _ready() -> void:
 	last_respawn_pos = position
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("interact"):
-		state_machine.change_state("Hazard")
 	if is_first_frame:
 		is_first_frame = false
 		move_and_slide()
 		return
-	_update_invincibility_potion(delta)
+	effects.update_always(delta)
 	if !can_move and state_machine.current_state.name == "EnterDoor":
 		velocity = get_gravity() * delta * 10
 		move_and_slide()
 		return
 	elif !can_move:
-		# dying states end on their own, once the screen is covered and the player is moved back
+		# los estados de muerte terminan solos, cuando la pantalla ya está tapada y el player volvió
 		if not is_dying():
 			state_machine.change_state("Idle")
 		velocity = get_gravity() * delta * 10
@@ -111,8 +99,7 @@ func _physics_process(delta: float) -> void:
 	direction = roundf(Input.get_axis("move_left", "move_right"))
 	lerp_weight = delta * (acceleration if direction else friction)
 	invincibility_timer = maxf(invincibility_timer - delta, 0.0)
-	_update_speed_boost(delta)
-	_update_jump_boost(delta)
+	effects.update_while_moving(delta)
 	
 	if direction and can_turn:
 		player_sprites.flip_h = direction < 0
@@ -125,14 +112,14 @@ func _physics_process(delta: float) -> void:
 		time_on_ground = 0
 		coyote_timer = maxf(coyote_timer - delta, 0.0)
 		if coyote_timer == 0.0 and jumps_performed == 0:
-			jumps_performed = 1 # walked off a ledge: once the coyote time is over, the ground jump is gone
+			jumps_performed = 1 # se cayó de un borde: cuando se termina el coyote time pierde el salto del piso
 		velocity += get_gravity() * delta
 
 	if current_hp <= 0:
 		state_machine.change_state("Dead")
 	elif not str(state_machine.current_state.name) in BUSY_STATES:
 		if is_on_floor() and can_use_exit() and Input.is_action_just_pressed("move_up"):
-			state_machine.change_state("EnterDoor") # checked before jumping, because W is also a jump key
+			state_machine.change_state("EnterDoor") # va antes del salto porque la W también salta
 		elif Input.is_action_just_pressed("attack"):
 			state_machine.change_state("Attack")
 		elif Input.is_action_just_pressed("parryaction"):
@@ -143,20 +130,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	reset_scale(delta)
 
-#Movement Section
+# Movimiento
 
 func move() -> void:
-	velocity.x = lerp(velocity.x, direction * max_speed * speed_multiplier, lerp_weight)
-
-
-func disable_movement (time: float) -> void:
-	can_move = false
-	await get_tree().create_timer(time).timeout
-	can_move = true
+	velocity.x = lerp(velocity.x, direction * max_speed * effects.speed_multiplier * effects.slow_multiplier, lerp_weight)
 
 func jump() -> void:
-	velocity.y = jump_velocity * jump_multiplier
-	player_sprites.scale = Vector2(0.6, 1.4) if jump_multiplier > 1.0 else Vector2(0.7, 1.3) # more spring with the potion
+	velocity.y = jump_velocity * effects.jump_multiplier
+	player_sprites.scale = Vector2(0.6, 1.4) if effects.jump_multiplier > 1.0 else Vector2(0.7, 1.3) # más estirado con la poción
 	jumps_performed += 1
 	AudioManager.play_fx("jump_sound", -12, 1, true)
 	player_jump_particles.restart()
@@ -176,7 +157,7 @@ func try_jump() -> bool:
 func ground_state() -> String:
 	return "Walk" if direction != 0.0 and not is_on_wall() else "Idle"
 
-# State to go back to after an action ends
+# Estado al que vuelve cuando termina una acción
 func free_state() -> String:
 	if is_on_floor():
 		return ground_state()
@@ -187,7 +168,7 @@ func reset_scale(delta: float) -> void:
 	player_sprites.scale.x = move_toward(player_sprites.scale.x, 1, step)
 	player_sprites.scale.y = move_toward(player_sprites.scale.y, 1, step)
 
-#Repair Section
+# Reparar
 
 func can_repair() -> bool:
 	return (
@@ -233,7 +214,7 @@ func cancel_repair() -> void:
 	time_repairing = 0
 	last_tick = -1
 
-#Energy Section
+# Energía
 
 func add_energy(amount: int) -> void:
 	energy = clampi(energy + amount, 0, max_energy)
@@ -249,7 +230,7 @@ func _on_enemy_killed() -> void:
 func can_use_exit() -> bool:
 	return is_instance_valid(current_exit) and current_exit.can_complete
 
-#Hp Section
+# Vida
 
 func is_dying() -> bool:
 	return str(state_machine.current_state.name) in DYING_STATES
@@ -259,16 +240,16 @@ func revive() -> void:
 	current_hp = max_hp
 	Events.health_updated.emit(current_hp)
 
-# Void zone: level restarts
+# Zona void: el nivel se reinicia
 func fall_into_void() -> void:
 	if not is_dying():
 		state_machine.change_state("VoidFall")
 
-# Hazard zone (spikes): lose hp and tp back to the last checkpoint
+# Zona hazard (pinchos): pierde vida y vuelve al último checkpoint
 func hazard_hit(damage: int) -> void:
 	if is_dying():
 		return
-	if invincibility_potion_timer <= 0.0: # with the potion there is no damage, but he still goes back to the checkpoint
+	if effects.invincibility_potion_timer <= 0.0: # con la poción no hay daño, pero igual vuelve al checkpoint
 		current_hp -= damage
 		Events.health_updated.emit(current_hp)
 		Events.camera_shake_requested.emit(hit_shake_strength, hit_shake_duration)
@@ -296,13 +277,17 @@ func receive_damage(damage_dealt: int):
 		damage_particles_left.emitting = true
 		damage_particles_right.emitting = true
 
+# Invulnerable al daño y al empuje: después de un golpe (invincibility_timer) o con la poción.
+func is_invulnerable() -> bool:
+	return invincibility_timer > 0.0 or effects.invincibility_potion_timer > 0.0
+
 func apply_knockback(knockback_direction: Vector2, force: float, knockback_duration: float):
 	if not is_invulnerable():
 		knockback = knockback_direction * force
 		knockback_timer = knockback_duration
 		state_machine.change_state("Knockback")
 
-#Effects Section
+# Efectos
 
 func apply_flash_fx(flash_type: String):
 	match flash_type:
@@ -327,7 +312,7 @@ func apply_flash_fx(flash_type: String):
 func play_fx(audio: String, volume: float, pitch: float, random_pitch: bool):
 	AudioManager.play_fx(audio, volume, pitch, random_pitch)
 
-#Detect Ceiling (just to prevent jumping under a tile)
+# Detectar techo (para no saltar abajo de un tile)
 
 func _on_detect_ceiling_body_entered(body: Node2D) -> void:
 	if body is TileMapLayer:
@@ -337,75 +322,13 @@ func _on_detect_ceiling_body_exited(body: Node2D) -> void:
 	if body is TileMapLayer:
 		colliding_with_ceiling = false
 
-# Speed Boost Section
+# Poción de corazón
 
-func apply_speed_boost(multiplier: float, duration: float) -> void:
-	speed_multiplier = multiplier
-	speed_boost_timer = duration
-	speed_boost_total = duration
-
-func _update_speed_boost(delta: float) -> void:
-	if speed_boost_timer > 0.0:
-		speed_boost_timer -= delta
-		if speed_boost_timer <= 0.0:
-			speed_multiplier = 1.0
-
-# Jump Boost Section
-
-func apply_jump_boost(multiplier: float, duration: float) -> void:
-	jump_multiplier = multiplier
-	jump_boost_timer = duration
-	jump_boost_total = duration
-
-func _update_jump_boost(delta: float) -> void:
-	if jump_boost_timer > 0.0:
-		jump_boost_timer -= delta
-		if jump_boost_timer <= 0.0:
-			jump_multiplier = 1.0
-
-# Inmune Potion Section
-
-# Invulnerable to damage and knockback: after a hit (invincibility_timer) or with the potion.
-func is_invulnerable() -> bool:
-	return invincibility_timer > 0.0 or invincibility_potion_timer > 0.0
-
-# A second potion refreshes the time, it does not stack.
-func apply_invincibility(duration: float) -> void:
-	invincibility_potion_timer = maxf(invincibility_potion_timer, duration)
-	invincibility_potion_total = invincibility_potion_timer
-
-func _update_invincibility_potion(delta: float) -> void:
-	if invincibility_potion_timer <= 0.0:
-		return
-	invincibility_potion_timer = maxf(invincibility_potion_timer - delta, 0.0)
-	if invincibility_potion_timer == 0.0:
-		player_sprites.modulate = Color.WHITE
-		return
-	# pulses on the sprite (not on the player), so it does not fight the heal / hit tweens that use self.modulate
-	_potion_blink += delta * (25.0 if invincibility_potion_timer < POTION_WARNING_TIME else 9.0)
-	player_sprites.modulate = Color.WHITE.lerp(POTION_TINT, 0.5 - 0.5 * cos(_potion_blink))
-
-# Ends every potion: used when the player dies.
-func clear_boosts() -> void:
-	speed_multiplier = 1.0
-	speed_boost_timer = 0.0
-	jump_multiplier = 1.0
-	jump_boost_timer = 0.0
-	invincibility_potion_timer = 0.0
-	speed_boost_total = 0.0
-	jump_boost_total = 0.0
-	invincibility_potion_total = 0.0
-	_potion_blink = 0.0
-	player_sprites.modulate = Color.WHITE
-	player_sprites.self_modulate = Color.WHITE
-
-# Corazones Potion Section
-
-# Adds a heart and heals. At max_hp_limit it only heals.
+# Suma un corazón y cura. Si ya está en max_hp_limit solo cura.
 func apply_heart() -> void:
 	if max_hp < max_hp_limit:
 		max_hp += 1
-		Events.max_health_updated.emit(max_hp) # first, so the HUD builds the heart before it is filled
+		Events.max_health_updated.emit(max_hp) # primero, así el HUD arma el corazón antes de llenarlo
 	current_hp = max_hp
 	Events.health_updated.emit(current_hp)
 	potion_fx.heal_burst()

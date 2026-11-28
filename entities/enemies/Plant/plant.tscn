@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://b4b0c3rgd2nxj"]
 
-[ext_resource type="Script" uid="uid://cjf0dlbur670u" path="res://entities/enemies/Plant/plant.gd" id="1_xoa3c"]
-[ext_resource type="PackedScene" uid="uid://c0sgtq2cv5oct" path="res://entities/enemies/Plant/Projectile/plant_projectiles.tscn" id="2_xoa3c"]
-[ext_resource type="Texture2D" uid="uid://btm6a7m7hn06b" path="res://entities/enemies/Plant/Sprites/Sprite-0002.png" id="3_xoa3c"]
+[ext_resource type="Script" uid="uid://cjf0dlbur670u" path="res://entities/enemies/plant/plant.gd" id="1_xoa3c"]
+[ext_resource type="PackedScene" uid="uid://c0sgtq2cv5oct" path="res://entities/enemies/plant/projectile/plant_projectile.tscn" id="2_xoa3c"]
+[ext_resource type="Texture2D" uid="uid://btm6a7m7hn06b" path="res://entities/enemies/plant/sprites/SpriteSheetPlant.png" id="3_xoa3c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vm6b0"]
 size = Vector2(10, 17)
 
 [sub_resource type="Animation" id="Animation_m18f7"]
-resource_name = "Attack"
+resource_name = "attack"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -16,10 +16,10 @@ tracks/0/path = NodePath("PlantSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.14, 0.3, 0.6, 0.74, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [1, 2, 3]
+"values": [1, 2, 3, 2, 1, 0]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -28,7 +28,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.3),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -37,7 +37,8 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_kcmq3"]
-resource_name = "Idle"
+resource_name = "idle"
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -45,10 +46,10 @@ tracks/0/path = NodePath("PlantSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [4, 5]
+"values": [0, 5, 0]
 }
 
 [sub_resource type="Animation" id="Animation_hwjem"]
@@ -69,8 +70,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kcmq3"]
 _data = {
-&"Attack": SubResource("Animation_m18f7"),
-&"Idle": SubResource("Animation_kcmq3"),
+&"attack": SubResource("Animation_m18f7"),
+&"idle": SubResource("Animation_kcmq3"),
 &"RESET": SubResource("Animation_hwjem")
 }
 
@@ -80,13 +81,15 @@ radius = 97.00516
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
 size = Vector2(12, 21)
 
-[node name="Plant" type="CharacterBody2D" unique_id=331965848 node_paths=PackedStringArray("plant_animator")]
+[node name="Plant" type="CharacterBody2D" unique_id=331965848 node_paths=PackedStringArray("animator", "sprite")]
 collision_layer = 5
 script = ExtResource("1_xoa3c")
 attack_speed = 0.5
+reload_time = 0.0
 knockback_strength = 125.0
 projectile = ExtResource("2_xoa3c")
-plant_animator = NodePath("PlantAnimation")
+animator = NodePath("PlantAnimation")
+sprite = NodePath("PlantSprite")
 
 [node name="PlantSprite" type="Sprite2D" parent="." unique_id=2091132871]
 texture = ExtResource("3_xoa3c")
@@ -119,7 +122,7 @@ visible = false
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_8w0r3")
 
-[connection signal="body_entered" from="DetectionArea" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="DetectionArea" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
 [connection signal="area_exited" from="HitBox" to="." method="_on_hit_box_area_exited"]

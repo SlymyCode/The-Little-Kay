@@ -3,14 +3,13 @@
 [ext_resource type="Script" uid="uid://b6agvoqbh4xsm" path="res://menus/pause_menu/pause_menu.gd" id="1_5ndmu"]
 [ext_resource type="Texture2D" uid="uid://dhf6ion20dr0s" path="res://menus/images/BotonPausaBlanco.png" id="2_hjpdg"]
 [ext_resource type="Texture2D" uid="uid://dl0hrogw63gxu" path="res://menus/images/JuegoPausado.png" id="3_l4eqo"]
-[ext_resource type="Texture2D" uid="uid://ch5txnw1yi5kx" path="res://menus/images/Buttons/btnContinuarLargo.png" id="4_hc5v2"]
-[ext_resource type="Script" uid="uid://djn8bo37rjhhk" path="res://menus/main menu/custom_buttons.gd" id="5_hc5v2"]
-[ext_resource type="Texture2D" uid="uid://ccbxo8lkryvdf" path="res://menus/images/Buttons/btnSettingsLargo.png" id="6_hjpdg"]
-[ext_resource type="Texture2D" uid="uid://bc66kvfepm531" path="res://menus/images/Buttons/btnMainMenu.png" id="8_tjaam"]
+[ext_resource type="Texture2D" uid="uid://ch5txnw1yi5kx" path="res://menus/images/buttons/btnContinuarLargo.png" id="4_hc5v2"]
+[ext_resource type="Script" uid="uid://djn8bo37rjhhk" path="res://menus/common/custom_button.gd" id="5_hc5v2"]
+[ext_resource type="Texture2D" uid="uid://ccbxo8lkryvdf" path="res://menus/images/buttons/btnSettingsLargo.png" id="6_hjpdg"]
+[ext_resource type="Texture2D" uid="uid://bc66kvfepm531" path="res://menus/images/buttons/btnMainMenu.png" id="8_tjaam"]
 [ext_resource type="PackedScene" uid="uid://b82qe04lpdkyd" path="res://menus/settings/settings.tscn" id="10_hc5v2"]
-[ext_resource type="Texture2D" uid="uid://cgbb25eopth57" path="res://menus/images/bg pause.png" id="11_orpgp"]
-[ext_resource type="Texture2D" uid="uid://cwakjlqdkvpwd" path="res://menus/images/Buttons/btnGuardarPartida.png" id="11_save"]
-[ext_resource type="Script" uid="uid://bvlvqwl5gujsa" path="res://menus/main menu/guardar game.gd" id="13_save"]
+[ext_resource type="Texture2D" uid="uid://cgbb25eopth57" path="res://menus/images/bg_pause.png" id="11_orpgp"]
+[ext_resource type="Texture2D" uid="uid://cwakjlqdkvpwd" path="res://menus/images/buttons/btnGuardarPartida.png" id="11_save"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qjpom"]
 content_margin_left = 4.0
@@ -149,7 +148,7 @@ focus_next = NodePath("../MainMenu")
 focus_previous = NodePath("../Settings")
 texture_normal = ExtResource("11_save")
 stretch_mode = 3
-script = ExtResource("13_save")
+script = ExtResource("5_hc5v2")
 metadata/_custom_type_script = "uid://djn8bo37rjhhk"
 
 [node name="MainMenu" type="TextureButton" parent="Menu/VBoxContainer" unique_id=119733529]
@@ -172,4 +171,5 @@ visible = false
 
 [connection signal="pressed" from="Menu/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Menu/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Menu/VBoxContainer/SaveGame" to="." method="_on_save_game_pressed"]
 [connection signal="pressed" from="Menu/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

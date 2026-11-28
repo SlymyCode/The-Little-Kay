@@ -15,10 +15,11 @@
 [ext_resource type="AudioStream" uid="uid://by8rxeu2v71uf" path="res://sound_effects/damage.ogg" id="12_d4kwn"]
 [ext_resource type="AudioStream" uid="uid://b1m821x6shqku" path="res://sound_effects/hoverbutton.mp3" id="13_d4kwn"]
 [ext_resource type="AudioStream" uid="uid://bchrj0wsdayik" path="res://sound_effects/clickbutton.mp3" id="14_tw6on"]
-[ext_resource type="AudioStream" uid="uid://dssa7f2bhgq60" path="res://music/Song 1 Levels.wav" id="15_hscw7"]
-[ext_resource type="AudioStream" uid="uid://cg8qjac2kylb4" path="res://sound_effects/pause menu.mp3" id="16_tw6on"]
-[ext_resource type="AudioStream" uid="uid://cyfc7c1v3011t" path="res://music/song 2 levels.wav" id="18_d4kwn"]
-[ext_resource type="AudioStream" uid="uid://dda30q8ets6fc" path="res://music/MainTitleGame.wav" id="20_e70gk"]
+[ext_resource type="AudioStream" uid="uid://cwcq7i4jvjmym" path="res://sound_effects/click_counter.wav" id="22_counter"]
+[ext_resource type="AudioStream" uid="uid://dssa7f2bhgq60" path="res://music/song_1_levels.wav" id="15_hscw7"]
+[ext_resource type="AudioStream" uid="uid://cg8qjac2kylb4" path="res://sound_effects/pause_menu.mp3" id="16_tw6on"]
+[ext_resource type="AudioStream" uid="uid://cyfc7c1v3011t" path="res://music/song_2_levels.wav" id="18_d4kwn"]
+[ext_resource type="AudioStream" uid="uid://dda30q8ets6fc" path="res://music/main_title_game.wav" id="20_e70gk"]
 
 [node name="AudioManager" type="Node2D" unique_id=1272728578]
 process_mode = 3
@@ -27,6 +28,7 @@ sfx_list = Dictionary[String, AudioStream]({
 "attack_sound": ExtResource("10_f21h8"),
 "checkpoint_sound": ExtResource("9_tp26y"),
 "click_sound": ExtResource("14_tw6on"),
+"counter_click_sound": ExtResource("22_counter"),
 "damage_sound": ExtResource("12_d4kwn"),
 "fall_sound": ExtResource("2_plitr"),
 "hit_body_sound": ExtResource("3_vovef"),

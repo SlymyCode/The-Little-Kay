@@ -5,6 +5,16 @@ signal finished
 
 const HOMESPUN: Font = preload("res://menus/styles/homespun/homespun.ttf")
 const WHEEL: int = 10
+const CLICK_VOLUME_DB := -8.0
+const CLICK_PITCH := 1.15
+# mientras gira: un tick cada vez que el rodillo pasa una "muesca", cada uno más agudo
+const TICK_SOUND := "click_sound"
+const TICKS_PER_DIGIT: int = 5
+const TICK_VOLUME_DB := -14.0
+const TICK_PITCH_START := 0.9
+const TICK_PITCH_STEP := 0.07
+const TICK_PITCH_MAX := 1.5
+const TICK_MIN_GAP_MS: int = 40
 
 @export_group("Look")
 @export var font: Font = HOMESPUN
@@ -28,12 +38,23 @@ var _cell: Vector2 = Vector2.ZERO
 var _sep_pos: Vector2 = Vector2.ZERO
 var _total_pos: Vector2 = Vector2.ZERO
 var _tween: Tween
+var _ticks: int = 0
+var _last_tick_ms: int = 0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	resized.connect(_layout)
+
+func _process(_delta: float) -> void:
+	for reel in _reels:
+		var notch: int = floori(reel.pos * TICKS_PER_DIGIT)
+		if notch == reel.notch:
+			continue
+		reel.notch = notch
+		if not is_equal_approx(reel.pos, reel.target): # al frenar suena el click final, no un tick
+			_tick()
 
 func set_value(value: int) -> void:
 	_stop()
@@ -46,6 +67,7 @@ func play(from_value: int, to_value: int) -> float:
 	var from_digits: Array[int] = _digits(from_value)
 	var to_digits: Array[int] = _digits(to_value)
 	_set_reels(from_digits)
+	_ticks = 0
 
 	visible = true
 	modulate.a = 0.0
@@ -59,10 +81,13 @@ func play(from_value: int, to_value: int) -> float:
 		if steps == 0:
 			continue
 		steps += WHEEL * extra_turns
+		_reels[i].target = _reels[i].pos + steps
 		var roll := _tween.tween_property(_reels[i], "pos", _reels[i].pos + steps, roll_time) if changed == 0 \
 				else _tween.parallel().tween_property(_reels[i], "pos", _reels[i].pos + steps, roll_time)
 		roll.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(changed * digit_stagger)
 		changed += 1
+	if changed > 0:
+		_tween.tween_callback(AudioManager.play_fx.bind("counter_click_sound", CLICK_VOLUME_DB, CLICK_PITCH)) # cuando frena el último dígito
 	_tween.tween_interval(hold_time)
 	_tween.finished.connect(finished.emit)
 
@@ -74,13 +99,6 @@ func hide_counter() -> void:
 	visible = false
 	modulate.a = 1.0
 
-func current_text() -> String:
-	var left: String = ""
-	for reel in _reels:
-		left += str(posmod(roundi(reel.pos), WHEEL))
-	return "%s/%s" % [left, _total_text()]
-
-
 func _draw() -> void:
 	if _reels.is_empty():
 		return
@@ -91,6 +109,14 @@ func _draw() -> void:
 
 func _font() -> Font:
 	return font if font != null else ThemeDB.fallback_font
+
+func _tick() -> void:
+	var now: int = Time.get_ticks_msec()
+	if now - _last_tick_ms < TICK_MIN_GAP_MS:
+		return
+	_last_tick_ms = now
+	AudioManager.play_fx(TICK_SOUND, TICK_VOLUME_DB, minf(TICK_PITCH_START + _ticks * TICK_PITCH_STEP, TICK_PITCH_MAX))
+	_ticks += 1
 
 func _stop() -> void:
 	if _tween and _tween.is_valid():
@@ -128,6 +154,8 @@ func _ensure_reels(biggest_value: int) -> void:
 func _set_reels(digits: Array[int]) -> void:
 	for i in _reels.size():
 		_reels[i].pos = float(digits[i])
+		_reels[i].target = _reels[i].pos
+		_reels[i].notch = digits[i] * TICKS_PER_DIGIT
 
 func _digit_width() -> float:
 	var widest: float = 0.0
@@ -158,6 +186,8 @@ func _draw_cell(text: String, top_left: Vector2, width: float) -> void:
 
 class Reel extends Control:
 	var counter: LevelCounter
+	var target: float = 0.0
+	var notch: int = 0
 	var pos: float = 0.0:
 		set(value):
 			pos = value

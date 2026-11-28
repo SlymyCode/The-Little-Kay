@@ -7,7 +7,7 @@ extends Area2D
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
-const PICKUP_HIT_STOP: float = 0.03 # tiny freeze when it is picked up
+const PICKUP_HIT_STOP: float = 0.03 # mini freeze al agarrarla
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
@@ -17,7 +17,7 @@ func _on_body_entered(body: Node2D) -> void:
 		body.hit_stop(PICKUP_HIT_STOP)
 		queue_free()
 
-# Colors of the burst when it is picked up (palette colors), one step each.
+# Colores del estallido al agarrarla (de la paleta), uno por paso.
 func _pickup_colors() -> Array[Color]:
 	return [PotionFx.WHITE, PotionFx.CREAM]
 

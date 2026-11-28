@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bykqqyanps31s"]
 
 [ext_resource type="Script" uid="uid://cohbe6snwea6f" path="res://entities/player/player.gd" id="1_e0vk3"]
-[ext_resource type="Shader" uid="uid://bqb3ocrwgvrbt" path="res://shaders&effects/hit_flash.tres" id="2_qbdww"]
+[ext_resource type="Shader" uid="uid://bqb3ocrwgvrbt" path="res://effects/hit_flash.tres" id="2_qbdww"]
 [ext_resource type="Texture2D" uid="uid://ptuylq54n7lx" path="res://entities/player/sprites/SpriteSheetKay.png" id="3_ubhm2"]
 [ext_resource type="Script" uid="uid://8r2q7kohhkn4" path="res://entities/player/state_machine.gd" id="4_7jst2"]
 [ext_resource type="Script" uid="uid://bp15nqqesnpyy" path="res://entities/player/idle.gd" id="5_5jssd"]
@@ -634,14 +634,14 @@ position = Vector2(13, -6)
 shape = SubResource("RectangleShape2D_35srt")
 debug_color = Color(5.246252e-06, 0.8110048, 0.22666341, 0.3019608)
 
-[node name="InvulerableZone" type="Area2D" parent="." unique_id=1480487209 groups=["player_invulnerable_zone"]]
+[node name="InvulnerableZone" type="Area2D" parent="." unique_id=1480487209 groups=["player_invulnerable_zone"]]
 visible = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InvulerableZone" unique_id=347955879]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InvulnerableZone" unique_id=347955879]
 position = Vector2(0, -8.5)
 shape = SubResource("RectangleShape2D_8w0r3")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="InvulerableZone" unique_id=2130064505]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="InvulnerableZone" unique_id=2130064505]
 position = Vector2(1.5, -10)
 shape = SubResource("RectangleShape2D_qbdww")
 

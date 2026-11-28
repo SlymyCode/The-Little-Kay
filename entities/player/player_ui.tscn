@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dckx5roben64j"]
 
 [ext_resource type="Script" uid="uid://dgxear0ughkbd" path="res://entities/player/player_ui.gd" id="1_ffycu"]
-[ext_resource type="Texture2D" uid="uid://ctyhc14u5k6gm" path="res://entities/player/sprites/Hp bar.png" id="1_o542u"]
+[ext_resource type="Texture2D" uid="uid://ctyhc14u5k6gm" path="res://entities/player/sprites/HpBar.png" id="1_o542u"]
 [ext_resource type="Texture2D" uid="uid://dvuaybfk6cquk" path="res://entities/player/sprites/EnergyMeter.png" id="2_m1pxc"]
 [ext_resource type="Texture2D" uid="uid://bnsrc8ysd5hm2" path="res://entities/player/sprites/HeartContainer.png" id="4_as6rj"]
 [ext_resource type="Texture2D" uid="uid://b4ilvk3muvie8" path="res://entities/player/sprites/Heart.png" id="4_oeivo"]

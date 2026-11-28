@@ -23,14 +23,14 @@ func physics_update(delta: float) -> void:
 	elif player.direction == 0.0 or player.is_on_wall():
 		transitioned.emit("Idle")
 
-# Every few random seconds plays one cycle of the walk animation with a blink, then goes back to the normal one
+# Cada tantos segundos al azar hace un ciclo de caminar parpadeando y vuelve al normal
 func _update_blink(delta: float) -> void:
 	blink_timer -= delta
 	if blink_timer > 0.0:
 		return
 	var animator := player.player_animator
 	var was_blinking := animator.current_animation == "walk_blink"
-	var phase := animator.current_animation_position # both animations have the same steps, so we keep the phase
+	var phase := animator.current_animation_position # las dos animaciones tienen los mismos pasos, así que se mantiene la fase
 	animator.play("walk" if was_blinking else "walk_blink", -1, WALK_SPEED)
 	animator.seek(phase, true)
 	if was_blinking:

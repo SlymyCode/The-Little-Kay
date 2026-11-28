@@ -116,7 +116,7 @@ func _next_level_song() -> AudioStream:
 	if _level_queue.is_empty():
 		_level_queue.assign(level_music.keys())
 		_level_queue.shuffle()
-		# a new round can't start with the song that just ended
+		# una ronda nueva no puede arrancar con la canción que recién terminó
 		if _level_queue.size() > 1 and _level_queue[0] == _last_level_song:
 			_level_queue.push_back(_level_queue.pop_front())
 	_last_level_song = _level_queue.pop_front()

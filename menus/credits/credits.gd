@@ -1,6 +1,6 @@
 extends Control
-## Credits screen. To change the names, edit the "Names" label of each section in the scene
-## (one name per line).
+## Pantalla de créditos. Para cambiar los nombres editá el label "Names" de cada sección en la escena
+## (un nombre por línea).
 
 @export var button_back: CustomButton
 
@@ -8,4 +8,4 @@ extends Control
 func _ready() -> void:
 	visibility_changed.connect(func():
 		if is_visible_in_tree():
-			button_back.grab_focus_silent())
+			MenuUI.grab_focus_silent(button_back))

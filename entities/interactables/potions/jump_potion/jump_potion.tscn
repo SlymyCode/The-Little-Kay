@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3b4gntnjpe1y"]
 
-[ext_resource type="Shader" uid="uid://cniqo4dxtutaw" path="res://shaders&effects/shine.gdshader" id="1_7x6r5"]
+[ext_resource type="Shader" uid="uid://cniqo4dxtutaw" path="res://effects/shine.gdshader" id="1_7x6r5"]
 [ext_resource type="Script" uid="uid://d36pw4bww7you" path="res://entities/interactables/potions/jump_potion/jump_potion.gd" id="2_5mtbm"]
 [ext_resource type="Texture2D" uid="uid://cvdia76qyi5ke" path="res://entities/interactables/potions/jump_potion/sprites/jumppotion.png" id="2_ojexw"]
 

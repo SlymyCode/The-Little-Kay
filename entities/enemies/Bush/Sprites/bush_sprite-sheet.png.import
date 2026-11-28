@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cysbupu82su10"
-path="res://.godot/imported/bush_sprite-sheet.png-88200f670f3ff0745a407a3572fc5a5a.ctex"
+path="res://.godot/imported/bush_sprite-sheet.png-78f27c78d6be429f76e5107ecad8462a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemies/Bush/Sprites/bush_sprite-sheet.png"
-dest_files=["res://.godot/imported/bush_sprite-sheet.png-88200f670f3ff0745a407a3572fc5a5a.ctex"]
+source_file="res://entities/enemies/bush/sprites/bush_sprite-sheet.png"
+dest_files=["res://.godot/imported/bush_sprite-sheet.png-78f27c78d6be429f76e5107ecad8462a.ctex"]
 
 [params]
 

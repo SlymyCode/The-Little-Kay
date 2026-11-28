@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dr47f8rgf2ia5"
-path="res://.godot/imported/btnQuit.png-b2ee92aa17553168a538e9565bc0c6cd.ctex"
+path="res://.godot/imported/btnQuit.png-92358cdcef12b5dbbac2a19f43d5c680.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/images/Buttons/btnQuit.png"
-dest_files=["res://.godot/imported/btnQuit.png-b2ee92aa17553168a538e9565bc0c6cd.ctex"]
+source_file="res://menus/images/buttons/btnQuit.png"
+dest_files=["res://.godot/imported/btnQuit.png-92358cdcef12b5dbbac2a19f43d5c680.ctex"]
 
 [params]
 

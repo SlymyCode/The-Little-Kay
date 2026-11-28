@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://br2r1k5pgpy5e"
-path="res://.godot/imported/btnCargarPartida.png-a727274b6dfcd1ac8a68089a5e91ac60.ctex"
+path="res://.godot/imported/btnCargarPartida.png-e87c6a202cae0302ccefdebe942403fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/images/Buttons/btnCargarPartida.png"
-dest_files=["res://.godot/imported/btnCargarPartida.png-a727274b6dfcd1ac8a68089a5e91ac60.ctex"]
+source_file="res://menus/images/buttons/btnCargarPartida.png"
+dest_files=["res://.godot/imported/btnCargarPartida.png-e87c6a202cae0302ccefdebe942403fb.ctex"]
 
 [params]
 

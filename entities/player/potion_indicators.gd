@@ -1,14 +1,13 @@
 class_name PotionIndicators
 extends Node2D
-## HUD: one icon with a time bar for each active potion (speed, jump, invincibility), under the hp bar.
-## The icon blinks when the potion is about to end, like Kay does with the invincibility one.
+## HUD: un ícono con barra de tiempo por cada poción activa (velocidad, salto, invencibilidad), abajo de la vida.
+## El ícono parpadea cuando la poción se está por terminar, como hace Kay con la de invencibilidad.
 
 const ICON_SPACING: float = 24.0
 const BAR_SIZE := Vector2(20, 2)
-const WARNING_TIME: float = 1.5 # same as Player.POTION_WARNING_TIME
 const BAR_BACK := Color("0c1012")
 
-# icon, bar color, and where the player keeps its remaining / total time
+# ícono, color de la barra y dónde está el tiempo que queda / total
 const SLOTS: Array[Dictionary] = [
 	{
 		"icon": preload("res://entities/interactables/potions/speed_potion/sprites/speedpotion.png"),
@@ -19,7 +18,7 @@ const SLOTS: Array[Dictionary] = [
 		"color": Color("4e5d39"), "timer": "jump_boost_timer", "total": "jump_boost_total",
 	},
 	{
-		"icon": preload("res://entities/interactables/potions/invulnerabilidad_potion/sprites/invenpotion.png"),
+		"icon": preload("res://entities/interactables/potions/invincibility_potion/sprites/invenpotion.png"),
 		"color": Color("bd7240"), "timer": "invincibility_potion_timer", "total": "invincibility_potion_total",
 	},
 ]
@@ -67,17 +66,17 @@ func _process(_delta: float) -> void:
 
 	var shown: int = 0
 	for i in SLOTS.size():
-		var time_left: float = player.get(SLOTS[i]["timer"])
-		var total: float = player.get(SLOTS[i]["total"])
+		var time_left: float = player.effects.get(SLOTS[i]["timer"])
+		var total: float = player.effects.get(SLOTS[i]["total"])
 		var holder: Node2D = _slots[i]
 		holder.visible = time_left > 0.0 and total > 0.0
 		if holder.visible:
 			holder.position = Vector2(shown * ICON_SPACING, 0)
 			shown += 1
-			_bars[i].size.x = roundf(BAR_SIZE.x * clampf(time_left / total, 0.0, 1.0)) # whole pixels
-			# blinks in the last seconds (10 on/off a second)
-			holder.modulate.a = 0.35 if time_left < WARNING_TIME and int(time_left * 10.0) % 2 == 0 else 1.0
-			# bright flash when the potion is picked up again (the time goes up)
+			_bars[i].size.x = roundf(BAR_SIZE.x * clampf(time_left / total, 0.0, 1.0)) # pixels enteros
+			# parpadea en los últimos segundos (10 veces por segundo)
+			holder.modulate.a = 0.35 if time_left < StatusEffects.POTION_WARNING_TIME and int(time_left * 10.0) % 2 == 0 else 1.0
+			# destello cuando se agarra la poción de nuevo (sube el tiempo)
 			if time_left > _last_time[i] + 0.05:
 				_flash(holder)
 		_last_time[i] = time_left

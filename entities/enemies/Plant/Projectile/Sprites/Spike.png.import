@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pgoofgt26xjc"
-path="res://.godot/imported/Spike.png-0008a1eedf0c1ee0348389209995b02d.ctex"
+path="res://.godot/imported/Spike.png-c7b31e01595f163ff682b4ad5732aad0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemies/Plant/Projectile/Sprites/Spike.png"
-dest_files=["res://.godot/imported/Spike.png-0008a1eedf0c1ee0348389209995b02d.ctex"]
+source_file="res://entities/enemies/plant/projectile/sprites/Spike.png"
+dest_files=["res://.godot/imported/Spike.png-c7b31e01595f163ff682b4ad5732aad0.ctex"]
 
 [params]
 

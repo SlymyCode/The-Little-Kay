@@ -9,7 +9,7 @@ var time: float = 0.0
 func enter() -> void:
 	time = 0.0
 	player.can_turn = false
-	player.parry_area.scale.x = -1.0 if player.player_sprites.flip_h else 1.0 # mirrors the area to where Kay faces
+	player.parry_area.scale.x = -1.0 if player.player_sprites.flip_h else 1.0 # da vuelta el área para donde mira Kay
 	player.player_animator.play("parry", -1, animation_speed)
 
 func exit() -> void:

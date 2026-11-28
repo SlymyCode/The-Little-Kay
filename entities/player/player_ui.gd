@@ -13,11 +13,11 @@ var hearts: Array[Sprite2D]
 var current_health: int
 var energy_tween: Tween
 var energy_frame: int = 0
-var bar_cap_start_x: float # where the cap sits when there is a single heart
+var bar_cap_start_x: float # donde va la tapa cuando hay un solo corazón
 
 func _ready() -> void:
 	bar_cap_start_x = bar_cap.position.x
-	add_child(PotionIndicators.new()) # icons of the active potions
+	add_child(PotionIndicators.new()) # íconos de las pociones activas
 	Events.max_health_updated.connect(on_max_hp_updated)
 	Events.energy_updated.connect(on_energy_updated)
 	Events.health_updated.connect(on_hp_updated)
@@ -36,8 +36,8 @@ func on_hp_updated(new_health: int):
 
 	current_health = new_health
 
-# Called once at the start and again every time max hp grows (heart potion).
-# It only builds the hearts that are missing, the ones already there are left as they are.
+# Se llama una vez al empezar y cada vez que sube la vida máxima (poción de corazón).
+# Solo arma los corazones que faltan, los que ya están quedan como están.
 func on_max_hp_updated(max_hp: int):
 	if max_hp == heart_number:
 		return
@@ -56,20 +56,20 @@ func on_max_hp_updated(max_hp: int):
 
 		var new_heart = heart_sprite.duplicate() as Sprite2D
 		new_heart.position.x += step * i
-		new_heart.modulate = Color.WHITE # the original could be in the middle of a flash
-		new_heart.frame = 1 if first_setup else 0 # a new heart starts empty, on_hp_updated fills it
+		new_heart.modulate = Color.WHITE # el original podía estar a mitad de un parpadeo
+		new_heart.frame = 1 if first_setup else 0 # un corazón nuevo arranca vacío, on_hp_updated lo llena
 		hp_bar.add_child(new_heart)
 
 		hearts.append(new_heart)
 
 	heart_number = max_hp
 	if first_setup:
-		current_health = max_hp # on growth current_health stays: health_updated animates the filling
+		current_health = max_hp # al crecer current_health no cambia: health_updated anima el llenado
 
 	bar_cap.position.x = bar_cap_start_x + bar_piece.texture.get_width() * (heart_number - 1)
 
 func _animate_heart(heart: Sprite2D, new_frame: int, delay: float = 0.0) -> void:
-	# if the same heart is animated again (e.g. damage right after a heal), only the latest one counts
+	# si se anima el mismo corazón otra vez (por ej. daño justo después de curar), solo vale el último
 	var id: int = heart.get_meta("anim_id", 0) + 1
 	heart.set_meta("anim_id", id)
 

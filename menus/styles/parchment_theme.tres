@@ -38,12 +38,12 @@ content_margin_left = 4.0
 content_margin_top = 2.0
 content_margin_right = 3.0
 content_margin_bottom = 1.0
-bg_color = Color(0.57254905, 0.5882353, 0.6, 1)
+bg_color = Color(0.85882354, 0.79607844, 0.6431373, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.31764707, 0.34117648, 0.35686275, 1)
+border_color = Color(0.7490196, 0.6627451, 0.44705883, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_option_hover"]
 content_margin_left = 4.0
@@ -99,6 +99,30 @@ border_color = Color(0.2784314, 0.19215687, 0.16862746, 1)
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_separator"]
 color = Color(0.7490196, 0.6627451, 0.44705883, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_delete_normal"]
+bg_color = Color(0.7490196, 0.6627451, 0.44705883, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31764707, 0.34117648, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_delete_hover"]
+bg_color = Color(0.6313726, 0.39215687, 0.21960784, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2784314, 0.19215687, 0.16862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_delete_pressed"]
+bg_color = Color(0.2784314, 0.19215687, 0.16862746, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.047058824, 0.0627451, 0.07058824, 1)
+
 [resource]
 default_font = ExtResource("1_font")
 default_font_size = 10
@@ -114,14 +138,14 @@ Label/constants/line_spacing = 1
 Label/font_sizes/font_size = 10
 Label/fonts/font = ExtResource("1_font")
 OptionButton/colors/font_color = Color(1, 1, 1, 1)
-OptionButton/colors/font_disabled_color = Color(0.85882354, 0.79607844, 0.6431373, 1)
+OptionButton/colors/font_disabled_color = Color(0.57254905, 0.5882353, 0.6, 1)
 OptionButton/colors/font_focus_color = Color(1, 1, 1, 1)
 OptionButton/colors/font_hover_color = Color(1, 1, 1, 1)
 OptionButton/colors/font_hover_pressed_color = Color(0.85882354, 0.79607844, 0.6431373, 1)
 OptionButton/colors/font_pressed_color = Color(0.85882354, 0.79607844, 0.6431373, 1)
 OptionButton/constants/arrow_margin = 3
 OptionButton/constants/h_separation = 2
-OptionButton/constants/modulate_arrow = 0
+OptionButton/constants/modulate_arrow = 1
 OptionButton/font_sizes/font_size = 10
 OptionButton/fonts/font = ExtResource("1_font")
 OptionButton/icons/arrow = ExtResource("7_arrow")
@@ -135,6 +159,24 @@ OptionButton/styles/normal = SubResource("StyleBoxFlat_option_normal")
 OptionButton/styles/normal_mirrored = SubResource("StyleBoxFlat_option_normal")
 OptionButton/styles/pressed = SubResource("StyleBoxFlat_option_pressed")
 OptionButton/styles/pressed_mirrored = SubResource("StyleBoxFlat_option_pressed")
+SaveSlot/base_type = &"Button"
+SaveSlot/colors/icon_focus_color = Color(1, 1, 1, 1)
+SaveSlot/colors/icon_hover_color = Color(1, 1, 1, 1)
+SaveSlot/colors/icon_hover_pressed_color = Color(0.85882354, 0.79607844, 0.6431373, 1)
+SaveSlot/colors/icon_normal_color = Color(0.2784314, 0.19215687, 0.16862746, 1)
+SaveSlot/colors/icon_pressed_color = Color(0.85882354, 0.79607844, 0.6431373, 1)
+SaveSlot/styles/disabled = SubResource("StyleBoxFlat_option_disabled")
+SaveSlot/styles/focus = SubResource("StyleBoxFlat_option_hover")
+SaveSlot/styles/hover = SubResource("StyleBoxFlat_option_hover")
+SaveSlot/styles/hover_pressed = SubResource("StyleBoxFlat_option_pressed")
+SaveSlot/styles/normal = SubResource("StyleBoxFlat_option_normal")
+SaveSlot/styles/pressed = SubResource("StyleBoxFlat_option_pressed")
+SaveSlotDelete/base_type = &"SaveSlot"
+SaveSlotDelete/styles/focus = SubResource("StyleBoxFlat_delete_hover")
+SaveSlotDelete/styles/hover = SubResource("StyleBoxFlat_delete_hover")
+SaveSlotDelete/styles/hover_pressed = SubResource("StyleBoxFlat_delete_pressed")
+SaveSlotDelete/styles/normal = SubResource("StyleBoxFlat_delete_normal")
+SaveSlotDelete/styles/pressed = SubResource("StyleBoxFlat_delete_pressed")
 PopupMenu/colors/font_color = Color(0.2784314, 0.19215687, 0.16862746, 1)
 PopupMenu/colors/font_disabled_color = Color(0.57254905, 0.5882353, 0.6, 1)
 PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
