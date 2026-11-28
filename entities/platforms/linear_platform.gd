@@ -1,0 +1,60 @@
+@tool
+class_name LinearPlatform
+extends MovingPlatform
+## Va desde donde está puesta hasta `distance` px en `direction`, y vuelve.
+## La usan la plataforma horizontal y la vertical (mismo script, distinta dirección).
+
+@export_group("Path")
+## Para dónde va: (1, 0) derecha, (-1, 0) izquierda, (0, 1) abajo, (0, -1) arriba. Sirve cualquier ángulo.
+@export var direction := Vector2.RIGHT:
+	set(value):
+		direction = value
+		queue_redraw()
+@export_range(0, 1000, 1, "or_greater", "suffix:px") var distance: float = 96.0:
+	set(value):
+		distance = value
+		queue_redraw()
+## Pausa en cada punta del recorrido.
+@export_range(0, 10, 0.05, "or_greater", "suffix:s") var wait_time: float = 0.5
+## Activado: va y vuelve. Apagado: va hasta el final una vez y se queda ahí.
+@export var return_trip := true
+## 0 = velocidad constante, 1 = arranca y frena suave en las puntas.
+@export_range(0, 1) var smoothing: float = 0.5
+
+
+func _offset_at(time_moving: float) -> Vector2:
+	if distance <= 0.0 or speed <= 0.0:
+		return Vector2.ZERO
+	var move_time := distance / speed
+	var progress := clampf(time_moving / move_time, 0.0, 1.0)
+	if return_trip:
+		var t := fposmod(time_moving, 2.0 * (move_time + wait_time))
+		var back := t - (move_time + wait_time) # > 0 mientras vuelve
+		progress = clampf(t / move_time, 0.0, 1.0) if back < 0.0 else 1.0 - clampf(back / move_time, 0.0, 1.0)
+	progress = lerpf(progress, smoothstep(0.0, 1.0, progress), smoothing)
+	return direction.normalized() * distance * progress
+
+func _loop_time() -> float:
+	if not return_trip or speed <= 0.0:
+		return 0.0
+	return 2.0 * (distance / speed + wait_time)
+
+func _end_time() -> float:
+	if return_trip or speed <= 0.0:
+		return INF
+	return distance / speed
+
+func _skip_pauses(time_moving: float) -> float:
+	var move_time := distance / speed
+	if time_moving >= 2.0 * move_time + wait_time:
+		return 0.0 # esperando al principio: ya está en casa
+	if time_moving > move_time and time_moving < move_time + wait_time:
+		return move_time # esperando al final: vuelve enseguida
+	return time_moving
+
+func _draw() -> void:
+	if not Engine.is_editor_hint():
+		return
+	var end := direction.normalized() * distance
+	draw_line(Vector2.ZERO, end, PREVIEW_COLOR)
+	draw_rect(Rect2(end - PLATFORM_SIZE / 2.0, PLATFORM_SIZE), PREVIEW_COLOR, false)

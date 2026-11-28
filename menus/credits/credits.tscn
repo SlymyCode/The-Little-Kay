@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://b5tafllpr7kjo"]
+
+[ext_resource type="Script" uid="uid://cvookco4427gr" path="res://menus/credits/credits.gd" id="1_7mvet"]
+[ext_resource type="Theme" uid="uid://dkelvhuw43u8a" path="res://menus/styles/parchment_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://sn78epswd2xh" path="res://menus/images/bg.png" id="3_bg"]
+[ext_resource type="Texture2D" uid="uid://dkj27tvugpmt4" path="res://menus/images/pergamino.png" id="4_scroll"]
+[ext_resource type="Script" uid="uid://diwddgkexcd3u" path="res://menus/common/back_button.gd" id="5_back"]
+[ext_resource type="Texture2D" uid="uid://db1wox64nvt1u" path="res://menus/images/buttons/btnVolver.png" id="6_back"]
+
+[node name="Credits" type="Control" unique_id=1826613662 node_paths=PackedStringArray("button_back")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_7mvet")
+button_back = NodePath("ButtonBack")
+
+[node name="BG" type="TextureRect" parent="." unique_id=1765140875]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("3_bg")
+
+[node name="Parchment" type="NinePatchRect" parent="." unique_id=224359085]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 308.0
+offset_bottom = 152.0
+texture = ExtResource("4_scroll")
+patch_margin_left = 27
+patch_margin_top = 18
+patch_margin_right = 25
+patch_margin_bottom = 16
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="Sections" type="HBoxContainer" parent="." unique_id=1215880013]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 33.0
+offset_right = 286.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Column1" type="VBoxContainer" parent="Sections" unique_id=1157838320]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Arte" type="VBoxContainer" parent="Sections/Column1" unique_id=1393555324]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Heading" type="Label" parent="Sections/Column1/Arte" unique_id=1875864824]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6313726, 0.39215687, 0.21960784, 1)
+text = "Arte"
+
+[node name="Line" type="ColorRect" parent="Sections/Column1/Arte" unique_id=1300156046]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.7490196, 0.6627451, 0.44705883, 1)
+
+[node name="Names" type="Label" parent="Sections/Column1/Arte" unique_id=690105849]
+layout_mode = 2
+text = "Brunella Lucas
+Santiago Arce"
+
+[node name="Programacion" type="VBoxContainer" parent="Sections/Column1" unique_id=1370915101]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Heading" type="Label" parent="Sections/Column1/Programacion" unique_id=797204847]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6313726, 0.39215687, 0.21960784, 1)
+text = "Programación"
+
+[node name="Line" type="ColorRect" parent="Sections/Column1/Programacion" unique_id=732965402]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.7490196, 0.6627451, 0.44705883, 1)
+
+[node name="Names" type="Label" parent="Sections/Column1/Programacion" unique_id=1395483422]
+layout_mode = 2
+text = "Santiago Arce
+Facundo Noble"
+
+[node name="Column2" type="VBoxContainer" parent="Sections" unique_id=1895674595]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="GameDesign" type="VBoxContainer" parent="Sections/Column2" unique_id=250048319]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Heading" type="Label" parent="Sections/Column2/GameDesign" unique_id=305698424]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6313726, 0.39215687, 0.21960784, 1)
+text = "Game Design"
+
+[node name="Line" type="ColorRect" parent="Sections/Column2/GameDesign" unique_id=1154553811]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.7490196, 0.6627451, 0.44705883, 1)
+
+[node name="Names" type="Label" parent="Sections/Column2/GameDesign" unique_id=140053501]
+layout_mode = 2
+text = "Santiago Arce
+Brunella Lucas
+Facundo Noble
+Mauricio Rodriguez
+Santino Zuasnabar"
+
+[node name="Audio" type="VBoxContainer" parent="Sections/Column2" unique_id=1196864205]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Heading" type="Label" parent="Sections/Column2/Audio" unique_id=1742799110]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6313726, 0.39215687, 0.21960784, 1)
+text = "Audio"
+
+[node name="Line" type="ColorRect" parent="Sections/Column2/Audio" unique_id=93386392]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.7490196, 0.6627451, 0.44705883, 1)
+
+[node name="Names" type="Label" parent="Sections/Column2/Audio" unique_id=2051739385]
+layout_mode = 2
+text = "Santiago Arce"
+
+[node name="ButtonBack" type="TextureButton" parent="." unique_id=1209148097 node_paths=PackedStringArray("menu")]
+process_mode = 3
+layout_mode = 0
+offset_left = 137.0
+offset_top = 155.0
+offset_right = 184.0
+offset_bottom = 170.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+texture_normal = ExtResource("6_back")
+script = ExtResource("5_back")
+menu = NodePath("..")

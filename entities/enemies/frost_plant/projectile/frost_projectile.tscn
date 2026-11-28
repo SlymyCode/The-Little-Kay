@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/frost_plant/projectile/frost_projectile.gd" id="1_i073v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h4t55"]
+radius = 2.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8w0r3"]
+radius = 2.5
+
+[sub_resource type="Gradient" id="Gradient_fjica"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.16, 0.5)
+colors = PackedColorArray(0.35686275, 0.43137255, 0.88235295, 1, 0.31764707, 0.6392157, 0.92156863, 1, 0.26, 0.52, 0.8, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kmiav"]
+gradient = SubResource("Gradient_fjica")
+
+[sub_resource type="Curve" id="Curve_281kh"]
+_data = [Vector2(0, 1), 0.0, -1.3765634, 0, 0, Vector2(1, 0.19999993), -0.6361288, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5jssd"]
+curve = SubResource("Curve_281kh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_brlt1"]
+particle_flag_disable_z = true
+angle_min = -360.0
+angle_max = 360.00003
+gravity = Vector3(0, 0, 0)
+scale_min = 0.0
+scale_max = 6.0
+scale_curve = SubResource("CurveTexture_5jssd")
+color_ramp = SubResource("GradientTexture1D_kmiav")
+turbulence_enabled = true
+turbulence_noise_strength = 5.0
+
+[sub_resource type="Gradient" id="Gradient_i073v"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.3, 0.6)
+colors = PackedColorArray(0.35686275, 0.43137255, 0.88235295, 1, 0.31764707, 0.6392157, 0.92156863, 1, 0.26, 0.52, 0.8, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fjica"]
+gradient = SubResource("Gradient_i073v")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fjo7o"]
+lifetime_randomness = 0.25
+particle_flag_disable_z = true
+angle_min = -360.0
+angle_max = 360.00003
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.0
+scale_max = 6.0
+scale_curve = SubResource("CurveTexture_5jssd")
+color_ramp = SubResource("GradientTexture1D_fjica")
+turbulence_enabled = true
+turbulence_noise_strength = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puddle"]
+size = Vector2(12, 6)
+
+[sub_resource type="Gradient" id="Gradient_puddle"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.35, 0.75)
+colors = PackedColorArray(1, 1, 1, 1, 0.31764707, 0.6392157, 0.92156863, 1, 0.35686275, 0.43137255, 0.88235295, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_puddle"]
+gradient = SubResource("Gradient_puddle")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_puddle"]
+lifetime_randomness = 0.3
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(5, 0.5, 1)
+direction = Vector3(0, -1, 0)
+spread = 35.0
+initial_velocity_min = 2.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -5, 0)
+scale_min = 1.0
+scale_max = 2.5
+scale_curve = SubResource("CurveTexture_5jssd")
+color_ramp = SubResource("GradientTexture1D_puddle")
+
+[node name="FrostProjectile" type="CharacterBody2D" unique_id=415571446 node_paths=PackedStringArray("trail_particles", "death_particles", "puddle_particles", "puddle_area")]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_i073v")
+trail_particles = NodePath("TrailParticles")
+puddle_particles = NodePath("PuddleParticles")
+puddle_area = NodePath("PuddleArea")
+death_particles = NodePath("DeathParticles")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1767944578]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_h4t55")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=241517936]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1955617266]
+shape = SubResource("CircleShape2D_8w0r3")
+
+[node name="TrailParticles" type="GPUParticles2D" parent="." unique_id=1476602646 groups=["pixel_perfect_front"]]
+amount = 32
+lifetime = 0.52
+process_material = SubResource("ParticleProcessMaterial_brlt1")
+
+[node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=780385396 groups=["pixel_perfect_front"]]
+z_index = 2
+emitting = false
+amount = 32
+lifetime = 0.52
+one_shot = true
+explosiveness = 0.32
+process_material = SubResource("ParticleProcessMaterial_fjo7o")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="." unique_id=899685030]
+remote_path = NodePath("../TrailParticles")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="." unique_id=1462779537]
+remote_path = NodePath("../DeathParticles")
+
+[node name="PuddleArea" type="Area2D" parent="."]
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuddleArea"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_puddle")
+
+[node name="PuddleParticles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 28
+lifetime = 0.9
+process_material = SubResource("ParticleProcessMaterial_puddle")
+
+[connection signal="area_entered" from="DamageArea" to="." method="_on_damage_area_area_entered"]
