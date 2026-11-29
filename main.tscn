@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bykqqyanps31s" path="res://entities/player/player_kay.tscn" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://2s4na0x0tqke" path="res://levels/level_controller.gd" id="2_efxa6"]
 [ext_resource type="PackedScene" uid="uid://tgq2f32huuqg" path="res://levels/level_1.tscn" id="3_dg77c"]
+[ext_resource type="PackedScene" uid="uid://bgpfjv8v8o25b" path="res://levels/level_21.tscn" id="3_w48qg"]
 [ext_resource type="PackedScene" uid="uid://b2gea3yglcvdi" path="res://levels/level_20.tscn" id="3_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://cu0aqoyn4pcjs" path="res://levels/level_2.tscn" id="4_272bh"]
 [ext_resource type="Script" uid="uid://u7og3chrlw7s" path="res://entities/player/player_camera.gd" id="4_kek77"]
@@ -32,7 +33,7 @@ shader_parameter/palette = ExtResource("9_4c57u")
 
 [node name="LevelController" type="Node" parent="." unique_id=885103477 node_paths=PackedStringArray("player", "fading_rect")]
 script = ExtResource("2_efxa6")
-levels = Array[PackedScene]([ExtResource("3_dg77c"), ExtResource("4_272bh"), ExtResource("6_dg77c"), ExtResource("3_ycdy4")])
+levels = Array[PackedScene]([ExtResource("3_dg77c"), ExtResource("4_272bh"), ExtResource("6_dg77c"), ExtResource("3_ycdy4"), ExtResource("3_w48qg")])
 player = NodePath("../PlayerKay")
 fading_rect = NodePath("../FadingLayer/FadingRect")
 
