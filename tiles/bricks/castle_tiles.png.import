@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpx545eia8wpd"
-path="res://.godot/imported/castle_tiles.png-8f3d4250efbfacecf8cb72b9dd2f94f4.ctex"
+path="res://.godot/imported/castle_tiles.png-8747d6ffbc70fb27bcfe9fa0aeba1448.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tiles/bricks/castle_tiles.png"
-dest_files=["res://.godot/imported/castle_tiles.png-8f3d4250efbfacecf8cb72b9dd2f94f4.ctex"]
+source_file="res://tiles/Bricks/castle_tiles.png"
+dest_files=["res://.godot/imported/castle_tiles.png-8747d6ffbc70fb27bcfe9fa0aeba1448.ctex"]
 
 [params]
 

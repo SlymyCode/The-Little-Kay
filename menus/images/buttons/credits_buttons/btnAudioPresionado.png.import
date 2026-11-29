@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mkm1x2iuo8tb"
-path="res://.godot/imported/btnAudioPresionado.png-8146c051e831ccfcb1378ac078f79ef0.ctex"
+path="res://.godot/imported/btnAudioPresionado.png-ee2d8fe9317e49eef39914b9f926732c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/images/buttons/credits_buttons/btnAudioPresionado.png"
-dest_files=["res://.godot/imported/btnAudioPresionado.png-8146c051e831ccfcb1378ac078f79ef0.ctex"]
+source_file="res://menus/images/Buttons/credits_buttons/btnAudioPresionado.png"
+dest_files=["res://.godot/imported/btnAudioPresionado.png-ee2d8fe9317e49eef39914b9f926732c.ctex"]
 
 [params]
 
