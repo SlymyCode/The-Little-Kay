@@ -167,1074 +167,499 @@ activation = 1
 [node name="RetractableSpikes" parent="Spikes" unique_id=1315299106 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -126)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes2" parent="Spikes" unique_id=137497747 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -118)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes3" parent="Spikes" unique_id=212231412 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -110)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes4" parent="Spikes" unique_id=1811558386 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -102)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes5" parent="Spikes" unique_id=1467975492 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -94)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes6" parent="Spikes" unique_id=318441063 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -86)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes7" parent="Spikes" unique_id=1967077244 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -78)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes8" parent="Spikes" unique_id=392856665 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -70)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes9" parent="Spikes" unique_id=1261591197 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -62)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes10" parent="Spikes" unique_id=1221482895 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -54)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes11" parent="Spikes" unique_id=582257974 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -46)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes12" parent="Spikes" unique_id=340205043 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -38)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes13" parent="Spikes" unique_id=1677691868 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -30)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes14" parent="Spikes" unique_id=1661939924 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -22)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes15" parent="Spikes" unique_id=1525563955 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -14)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes16" parent="Spikes" unique_id=683943403 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, -6)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes17" parent="Spikes" unique_id=244950832 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 2)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes18" parent="Spikes" unique_id=1386659393 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 10)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes19" parent="Spikes" unique_id=1964432365 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 18)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes20" parent="Spikes" unique_id=315444249 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 26)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes21" parent="Spikes" unique_id=560002772 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 34)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes22" parent="Spikes" unique_id=649799550 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 42)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes23" parent="Spikes" unique_id=1568124140 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 50)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes24" parent="Spikes" unique_id=450259694 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 58)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes25" parent="Spikes" unique_id=360426653 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 66)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes26" parent="Spikes" unique_id=1132533580 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 74)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes27" parent="Spikes" unique_id=1927011379 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 82)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes28" parent="Spikes" unique_id=1215480813 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 90)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes29" parent="Spikes" unique_id=1065412751 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 98)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes30" parent="Spikes" unique_id=207136322 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 106)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes31" parent="Spikes" unique_id=21457776 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 114)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes32" parent="Spikes" unique_id=625987990 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 122)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes35" parent="Spikes" unique_id=305502781 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 131)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(15, 25)
+script = null
 
 [node name="RetractableSpikes36" parent="Spikes" unique_id=306687178 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 139)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(15, 10)
+script = null
 
 [node name="RetractableSpikes37" parent="Spikes" unique_id=960669245 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 147)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(15, 10)
+script = null
 
 [node name="RetractableSpikes38" parent="Spikes" unique_id=253751921 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 155)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(15, 10)
+script = null
 
 [node name="RetractableSpikes39" parent="Spikes" unique_id=690810137 instance=ExtResource("14_0cxe7")]
 position = Vector2(352, 163)
 rotation = 1.5707964
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(15, 10)
+script = null
 
 [node name="Horizontales" parent="Spikes" unique_id=197443017 instance=ExtResource("14_0cxe7")]
 position = Vector2(411, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(5, 25)
+script = null
 
 [node name="RetractableSpikes44" parent="Spikes" unique_id=475373186 instance=ExtResource("14_0cxe7")]
 position = Vector2(419, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes45" parent="Spikes" unique_id=1963881583 instance=ExtResource("14_0cxe7")]
 position = Vector2(427, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes46" parent="Spikes" unique_id=561218759 instance=ExtResource("14_0cxe7")]
 position = Vector2(435, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes47" parent="Spikes" unique_id=1743041088 instance=ExtResource("14_0cxe7")]
 position = Vector2(443, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes48" parent="Spikes" unique_id=1191049473 instance=ExtResource("14_0cxe7")]
 position = Vector2(451, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes49" parent="Spikes" unique_id=2028164528 instance=ExtResource("14_0cxe7")]
 position = Vector2(459, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes50" parent="Spikes" unique_id=1055332171 instance=ExtResource("14_0cxe7")]
 position = Vector2(467, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes51" parent="Spikes" unique_id=578318722 instance=ExtResource("14_0cxe7")]
 position = Vector2(475, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes52" parent="Spikes" unique_id=366676877 instance=ExtResource("14_0cxe7")]
 position = Vector2(483, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes53" parent="Spikes" unique_id=1930128817 instance=ExtResource("14_0cxe7")]
 position = Vector2(491, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes54" parent="Spikes" unique_id=39532984 instance=ExtResource("14_0cxe7")]
 position = Vector2(499, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes55" parent="Spikes" unique_id=1023818713 instance=ExtResource("14_0cxe7")]
 position = Vector2(507, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes56" parent="Spikes" unique_id=1347508489 instance=ExtResource("14_0cxe7")]
 position = Vector2(515, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes57" parent="Spikes" unique_id=1852479502 instance=ExtResource("14_0cxe7")]
 position = Vector2(523, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes58" parent="Spikes" unique_id=653353388 instance=ExtResource("14_0cxe7")]
 position = Vector2(531, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes59" parent="Spikes" unique_id=1626670496 instance=ExtResource("14_0cxe7")]
 position = Vector2(539, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes65" parent="Spikes" unique_id=1227525346 instance=ExtResource("14_0cxe7")]
 position = Vector2(435, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes66" parent="Spikes" unique_id=1130944126 instance=ExtResource("14_0cxe7")]
 position = Vector2(443, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes67" parent="Spikes" unique_id=2116429325 instance=ExtResource("14_0cxe7")]
 position = Vector2(451, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes68" parent="Spikes" unique_id=218507810 instance=ExtResource("14_0cxe7")]
 position = Vector2(459, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes69" parent="Spikes" unique_id=838126630 instance=ExtResource("14_0cxe7")]
 position = Vector2(467, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes70" parent="Spikes" unique_id=1961876553 instance=ExtResource("14_0cxe7")]
 position = Vector2(475, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes71" parent="Spikes" unique_id=445335613 instance=ExtResource("14_0cxe7")]
 position = Vector2(483, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes72" parent="Spikes" unique_id=1169426777 instance=ExtResource("14_0cxe7")]
 position = Vector2(491, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes73" parent="Spikes" unique_id=493735111 instance=ExtResource("14_0cxe7")]
 position = Vector2(499, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes74" parent="Spikes" unique_id=987929322 instance=ExtResource("14_0cxe7")]
 position = Vector2(507, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes75" parent="Spikes" unique_id=2098983567 instance=ExtResource("14_0cxe7")]
 position = Vector2(515, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes76" parent="Spikes" unique_id=1703590415 instance=ExtResource("14_0cxe7")]
 position = Vector2(523, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes77" parent="Spikes" unique_id=1763183624 instance=ExtResource("14_0cxe7")]
 position = Vector2(531, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(5, 20)
+script = null
 
 [node name="RetractableSpikes78" parent="Spikes" unique_id=1588248823 instance=ExtResource("14_0cxe7")]
 position = Vector2(539, 125)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(5, 20)
+script = null
 
 [node name="RetractableSpikes79" parent="Spikes" unique_id=1121446040 instance=ExtResource("14_0cxe7")]
 position = Vector2(435, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(5, 20)
+script = null
 
 [node name="RetractableSpikes80" parent="Spikes" unique_id=1296247757 instance=ExtResource("14_0cxe7")]
 position = Vector2(443, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(5, 20)
+script = null
 
 [node name="RetractableSpikes81" parent="Spikes" unique_id=477595347 instance=ExtResource("14_0cxe7")]
 position = Vector2(451, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes82" parent="Spikes" unique_id=1752304648 instance=ExtResource("14_0cxe7")]
 position = Vector2(459, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes83" parent="Spikes" unique_id=729182290 instance=ExtResource("14_0cxe7")]
 position = Vector2(467, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes84" parent="Spikes" unique_id=1999685749 instance=ExtResource("14_0cxe7")]
 position = Vector2(475, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes85" parent="Spikes" unique_id=116044119 instance=ExtResource("14_0cxe7")]
 position = Vector2(483, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes86" parent="Spikes" unique_id=1169108838 instance=ExtResource("14_0cxe7")]
 position = Vector2(491, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes87" parent="Spikes" unique_id=207005976 instance=ExtResource("14_0cxe7")]
 position = Vector2(499, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes88" parent="Spikes" unique_id=890514362 instance=ExtResource("14_0cxe7")]
 position = Vector2(507, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes89" parent="Spikes" unique_id=37416631 instance=ExtResource("14_0cxe7")]
 position = Vector2(515, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes90" parent="Spikes" unique_id=2110123666 instance=ExtResource("14_0cxe7")]
 position = Vector2(523, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes91" parent="Spikes" unique_id=1625054899 instance=ExtResource("14_0cxe7")]
 position = Vector2(531, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes92" parent="Spikes" unique_id=2011010572 instance=ExtResource("14_0cxe7")]
 position = Vector2(539, 77)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes101" parent="Spikes" unique_id=1463849319 instance=ExtResource("14_0cxe7")]
 position = Vector2(435, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes102" parent="Spikes" unique_id=1960117803 instance=ExtResource("14_0cxe7")]
 position = Vector2(443, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes103" parent="Spikes" unique_id=236300999 instance=ExtResource("14_0cxe7")]
 position = Vector2(451, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes104" parent="Spikes" unique_id=132806116 instance=ExtResource("14_0cxe7")]
 position = Vector2(459, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes105" parent="Spikes" unique_id=937501744 instance=ExtResource("14_0cxe7")]
 position = Vector2(467, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes106" parent="Spikes" unique_id=585135936 instance=ExtResource("14_0cxe7")]
 position = Vector2(475, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes107" parent="Spikes" unique_id=809221476 instance=ExtResource("14_0cxe7")]
 position = Vector2(483, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes108" parent="Spikes" unique_id=1767273101 instance=ExtResource("14_0cxe7")]
 position = Vector2(491, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes109" parent="Spikes" unique_id=634615042 instance=ExtResource("14_0cxe7")]
 position = Vector2(499, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes110" parent="Spikes" unique_id=1447339197 instance=ExtResource("14_0cxe7")]
 position = Vector2(507, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes111" parent="Spikes" unique_id=1269092580 instance=ExtResource("14_0cxe7")]
 position = Vector2(515, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes112" parent="Spikes" unique_id=1035854610 instance=ExtResource("14_0cxe7")]
 position = Vector2(523, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes113" parent="Spikes" unique_id=1251379605 instance=ExtResource("14_0cxe7")]
 position = Vector2(531, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(5, 20)
+script = null
 
 [node name="RetractableSpikes114" parent="Spikes" unique_id=474283285 instance=ExtResource("14_0cxe7")]
 position = Vector2(539, 29)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(5, 20)
+script = null
 
 [node name="RetractableSpikes115" parent="Spikes" unique_id=1494647148 instance=ExtResource("14_0cxe7")]
 position = Vector2(435, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(5, 20)
+script = null
 
 [node name="RetractableSpikes116" parent="Spikes" unique_id=865605521 instance=ExtResource("14_0cxe7")]
 position = Vector2(443, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(5, 20)
+script = null
 
 [node name="RetractableSpikes117" parent="Spikes" unique_id=1046211616 instance=ExtResource("14_0cxe7")]
 position = Vector2(451, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes118" parent="Spikes" unique_id=1531788202 instance=ExtResource("14_0cxe7")]
 position = Vector2(459, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes119" parent="Spikes" unique_id=2041678411 instance=ExtResource("14_0cxe7")]
 position = Vector2(467, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes120" parent="Spikes" unique_id=1040328129 instance=ExtResource("14_0cxe7")]
 position = Vector2(475, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes121" parent="Spikes" unique_id=1665955376 instance=ExtResource("14_0cxe7")]
 position = Vector2(483, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes122" parent="Spikes" unique_id=1118715345 instance=ExtResource("14_0cxe7")]
 position = Vector2(491, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes123" parent="Spikes" unique_id=1610664078 instance=ExtResource("14_0cxe7")]
 position = Vector2(499, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes124" parent="Spikes" unique_id=1507252427 instance=ExtResource("14_0cxe7")]
 position = Vector2(507, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes125" parent="Spikes" unique_id=540140037 instance=ExtResource("14_0cxe7")]
 position = Vector2(515, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes126" parent="Spikes" unique_id=269611848 instance=ExtResource("14_0cxe7")]
 position = Vector2(523, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes127" parent="Spikes" unique_id=887980407 instance=ExtResource("14_0cxe7")]
 position = Vector2(531, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes128" parent="Spikes" unique_id=872109734 instance=ExtResource("14_0cxe7")]
 position = Vector2(539, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes129" parent="Spikes" unique_id=1489487921 instance=ExtResource("14_0cxe7")]
 position = Vector2(547, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes130" parent="Spikes" unique_id=2054107098 instance=ExtResource("14_0cxe7")]
 position = Vector2(555, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes131" parent="Spikes" unique_id=98277546 instance=ExtResource("14_0cxe7")]
 position = Vector2(563, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes132" parent="Spikes" unique_id=1562786112 instance=ExtResource("14_0cxe7")]
 position = Vector2(571, -19)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="RetractableSpikes60" parent="Spikes" unique_id=655645534 instance=ExtResource("14_0cxe7")]
 position = Vector2(547, 173)
-extend_duration = 0.04
-extended_time = 2.0
-retract_duration = 0.03
-trigger_delay = 0.2
-cooldown = 0.2
-trigger_size = Vector2(30, 25)
+script = null
 
 [node name="StaticSpikes" parent="Spikes" unique_id=1579082408 instance=ExtResource("9_ras2w")]
 position = Vector2(1048, 589)
@@ -1377,17 +802,16 @@ scale = Vector2(8, 1)
 
 [node name="JumpPotion" parent="." unique_id=427932296 instance=ExtResource("17_3bypa")]
 position = Vector2(164, 157)
-multiplier = 1.3
-duration = 20.0
+multiplier = 1.5
+respawn_time = 6.0
 
 [node name="JumpPotion2" parent="." unique_id=147235529 instance=ExtResource("17_3bypa")]
 position = Vector2(23, -45)
-multiplier = 1.6
-duration = 10.0
+multiplier = 1.5
+respawn_time = 6.0
 
 [node name="SpeedPotion" parent="." unique_id=1365520524 instance=ExtResource("11_166jh")]
 position = Vector2(505, -199)
-duration = 12.5
 
 [node name="InvincibilityPotion" parent="." unique_id=5898993 instance=ExtResource("13_smpap")]
 position = Vector2(395, 163)

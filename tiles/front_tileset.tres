@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://b16h2sp1kdwdb"]
 
-[ext_resource type="Texture2D" uid="uid://cpx545eia8wpd" path="res://tiles/bricks/castle_tiles.png" id="1_texture"]
+[ext_resource type="Texture2D" uid="uid://cpx545eia8wpd" path="res://tiles/Bricks/castle_tiles.png" id="1_texture"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_front"]
 tile_data = PackedInt32Array(0, 851973, 21, 1, 917509, 21, 2, 1048581, 21, 3, 1114117, 21)
