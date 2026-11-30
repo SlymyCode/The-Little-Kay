@@ -21,14 +21,14 @@ func physics_update(delta: float) -> void:
 
 	if time < block_window:
 		for area in player.parry_area.get_overlapping_areas():
-			var projectile := area.get_parent()
-			if projectile.has_method("on_parried") and area == projectile.damage_area and not projectile.dead and not projectile.reflected:
+			var projectile := area.get_parent() as EnemyProjectile
+			if projectile and area == projectile.damage_area and not projectile.dead and not projectile.reflected:
 				parry(projectile)
 
 	if not player.player_animator.is_playing():
 		transitioned.emit(player.free_state())
 
-func parry(projectile: Node) -> void:
+func parry(projectile: EnemyProjectile) -> void:
 	var perfect := time < perfect_window
 	projectile.on_parried(player, perfect)
 	player.add_energy(player.parry_energy)

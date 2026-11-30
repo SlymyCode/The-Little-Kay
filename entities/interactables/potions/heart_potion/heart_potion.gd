@@ -23,6 +23,3 @@ func _pickup_id() -> String:
 	if owner == null:
 		return ""
 	return "%s:%s" % [owner.scene_file_path, owner.get_path_to(self)]
-
-func _pickup_colors() -> Array[Color]:
-	return [PotionFx.WHITE, PotionFx.RED, PotionFx.RED]

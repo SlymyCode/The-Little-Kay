@@ -1,12 +1,8 @@
 extends State
 
 func enter() -> void:
-	AudioManager.slow_down_music()
-	player.reset_energy()
-	player.effects.clear()
+	player.start_dying()
 	player.can_turn = false
-	player.invincibility_timer = 99.0
-	player.cancel_repair()
 	player.player_animator.play("death")
 	var length := player.player_animator.get_animation("death").length
 	await get_tree().create_timer(length + 0.3).timeout

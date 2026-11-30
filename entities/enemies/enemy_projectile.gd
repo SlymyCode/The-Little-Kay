@@ -22,7 +22,7 @@ var reflected := false
 func _ready() -> void:
 	if trail_particles:
 		tree_exited.connect(trail_particles.queue_free)
-		Events.pixel_perfect_requested.emit(trail_particles, "pixel_perfect_front")
+		Events.pixel_perfect_requested.emit(trail_particles, PixelPerfectLayer.FRONT)
 
 
 func _physics_process(delta: float) -> void:
@@ -65,8 +65,7 @@ func kill_projectile() -> void:
 		return
 	dead = true
 
-	death_particles.reparent(get_tree().current_scene)
-	Events.pixel_perfect_requested.emit(death_particles, "pixel_perfect_front")
+	Events.pixel_perfect_requested.emit(death_particles, PixelPerfectLayer.FRONT) # esto las saca del proyectil, así no se borran con él
 	death_particles.emitting = true
 	death_particles.finished.connect(death_particles.queue_free)
 
@@ -91,7 +90,7 @@ func hit_enemies() -> void:
 
 func hit_player(player: Player) -> void:
 	var hurts := not player.is_invulnerable()
-	player.apply_knockback(global_position.direction_to(player.global_position), knockback_strength, 0.12)
+	player.apply_knockback(global_position.direction_to(player.global_position), knockback_strength, Player.KNOCKBACK_TIME)
 	player.receive_damage(damage)
 	if hurts:
 		_on_player_hurt(player)

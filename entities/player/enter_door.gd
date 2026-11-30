@@ -12,15 +12,12 @@ func enter() -> void:
 	door = player.current_exit
 	walking = true
 	time = 0.0
-	player.invincibility_timer = 99.0
-	player.cancel_repair()
 	player.can_turn = false
 	player.player_animator.play("walk", -1, 2)
 
 func exit() -> void:
 	player.can_turn = true
 	player.player_sprites.visible = true
-	player.invincibility_timer = 0.0
 
 func physics_update(delta: float) -> void:
 	if not walking:

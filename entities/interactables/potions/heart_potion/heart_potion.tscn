@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://cniqo4dxtutaw" path="res://effects/shine.gdshader" id="1_7x6r5"]
 [ext_resource type="Script" uid="uid://b5pw5dmgkftd6" path="res://entities/interactables/potions/heart_potion/heart_potion.gd" id="1_ik0l3"]
 [ext_resource type="Texture2D" uid="uid://xw3wqxgn7xv1" path="res://entities/interactables/potions/heart_potion/sprites/curar.png" id="2_uwjnj"]
+[ext_resource type="PackedScene" path="res://effects/pixel_burst.tscn" id="9_burst"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8w0r3"]
 radius = 13.0
@@ -18,6 +19,11 @@ shader_parameter/speed = 1.0
 shader_parameter/wait_cycles = 1.0
 shader_parameter/steps_per_second = 12.0
 
+[sub_resource type="Gradient" id="Gradient_pickup"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75)
+colors = PackedColorArray(1, 1, 1, 1, 0.50196078, 0.11764706, 0.11764706, 1, 0.50196078, 0.11764706, 0.11764706, 1, 0.50196078, 0.11764706, 0.11764706, 0)
+
 [node name="HeartPotion" type="Area2D" unique_id=5898993]
 script = ExtResource("1_ik0l3")
 
@@ -27,3 +33,6 @@ shape = SubResource("CircleShape2D_8w0r3")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2043576562]
 material = SubResource("ShaderMaterial_uwjnj")
 texture = ExtResource("2_uwjnj")
+
+[node name="PickupBurst" parent="." instance=ExtResource("9_burst")]
+color_ramp = SubResource("Gradient_pickup")

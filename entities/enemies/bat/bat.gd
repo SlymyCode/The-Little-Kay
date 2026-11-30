@@ -1,22 +1,18 @@
 class_name Bat
 extends Enemy
 
-const KNOCKBACK_TIME := 0.12
 const FLIP := 0.01
 
 @export var speed := 50.0
 @export var flight_path: Path2D
 @export var loop_path := false
 @export var orbit_radius := 0.0
-@export var collision_damage := 1
-@export var knockback_strength := 100.0
 @export var bat_animation: AnimationPlayer
 
 @onready var bat_sprite: Sprite2D = $BatSprite
 
 var traveled := 0.0
 var center: Vector2
-var player_colliding: Player
 
 func _ready() -> void:
 	super()
@@ -25,6 +21,7 @@ func _ready() -> void:
 	bat_animation.play("fly", -1, 1.5)
 
 func _physics_process(delta: float) -> void:
+	super(delta)
 	traveled += speed * delta
 
 	var previous_x := global_position.x
@@ -32,11 +29,6 @@ func _physics_process(delta: float) -> void:
 	var distance_x := global_position.x - previous_x
 	if absf(distance_x) > FLIP:
 		bat_sprite.flip_h = distance_x > 0.0
-
-	if player_colliding:
-		var direction := global_position.direction_to(player_colliding.global_position)
-		player_colliding.apply_knockback(direction, knockback_strength, KNOCKBACK_TIME)
-		player_colliding.receive_damage(collision_damage)
 
 func route_position() -> Vector2:
 	var curve: Curve2D = flight_path.curve if flight_path else null
@@ -47,11 +39,3 @@ func route_position() -> Vector2:
 	if orbit_radius > 0.0:
 		return center + Vector2.from_angle(traveled / orbit_radius) * orbit_radius
 	return center
-
-func _on_hit_box_area_entered(area: Area2D) -> void:
-	if area.is_in_group("player_hurtbox"):
-		player_colliding = area.get_parent()
-
-func _on_hit_box_area_exited(area: Area2D) -> void:
-	if area.is_in_group("player_hurtbox"):
-		player_colliding = null

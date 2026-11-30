@@ -17,8 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://bb604anvp6auh" path="res://entities/interactables/potions/heart_potion/heart_potion.tscn" id="15_lrvbd"]
 [ext_resource type="PackedScene" path="res://entities/obstacles/static_spikes/static_spikes.tscn" id="15_vjtdm"]
 [ext_resource type="Script" uid="uid://b0ikw216j68jx" path="res://levels/camera_limits.gd" id="camlim_1"]
-[ext_resource type="TileSet" path="res://tiles/back_tileset.tres" id="tiles_back"]
-[ext_resource type="TileSet" path="res://tiles/front_tileset.tres" id="tiles_front"]
+[ext_resource type="TileSet" uid="uid://b11m7mia645ir" path="res://tiles/back_tileset.tres" id="tiles_back"]
+[ext_resource type="TileSet" uid="uid://b16h2sp1kdwdb" path="res://tiles/front_tileset.tres" id="tiles_front"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8w0r3"]
 radius = 26.019224
@@ -159,10 +159,10 @@ rotation = -1.5707964
 position = Vector2(248, 42)
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=278758741]
-position = Vector2(54, 151)
+position = Vector2(1890, 43)
 
 [node name="Exit" type="Area2D" parent="." unique_id=1478080235]
-position = Vector2(1936, 42)
+position = Vector2(1935, 42)
 script = ExtResource("6_rfktq")
 metadata/_edit_group_ = true
 
@@ -190,6 +190,7 @@ array_count = 20
 material = SubResource("ShaderMaterial_7nvrk")
 position = Vector2(175, 115)
 duration = 10.0
+respawn_time = 5.0
 
 [node name="InvincibilityPotion" parent="." unique_id=5898993 instance=ExtResource("13_vjtdm")]
 position = Vector2(412, 161)

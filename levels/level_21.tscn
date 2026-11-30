@@ -10,19 +10,19 @@
 [ext_resource type="Script" uid="uid://b0ikw216j68jx" path="res://levels/camera_limits.gd" id="9_inul3"]
 [ext_resource type="PackedScene" path="res://entities/enemies/mortar_plant/mortar_plant.tscn" id="10_cgbhj"]
 [ext_resource type="PackedScene" path="res://entities/obstacles/static_spikes/static_spikes.tscn" id="11_0j8j1"]
-[ext_resource type="PackedScene" uid="uid://b4b0c3rgd2nxj" path="res://entities/enemies/Plant/plant.tscn" id="13_7ho82"]
+[ext_resource type="PackedScene" uid="uid://b4b0c3rgd2nxj" path="res://entities/enemies/plant/plant.tscn" id="13_7ho82"]
 [ext_resource type="PackedScene" uid="uid://dm27l8a45j8oc" path="res://entities/enemies/rat/rat.tscn" id="13_e8hsa"]
 [ext_resource type="PackedScene" uid="uid://c0vkk7nqambol" path="res://entities/platforms/circular_platform/circular_platform.tscn" id="14_7tfn1"]
 [ext_resource type="PackedScene" uid="uid://bbmor08jsbwpv" path="res://entities/platforms/vertical_platform/vertical_platform.tscn" id="15_5wcsy"]
 [ext_resource type="PackedScene" uid="uid://dathglsquqs" path="res://entities/platforms/horizontal_platform/horizontal_platform.tscn" id="16_kllbm"]
-[ext_resource type="PackedScene" uid="uid://4jgy1a0c87dj" path="res://entities/enemies/Bush/bush.tscn" id="16_uohfd"]
+[ext_resource type="PackedScene" uid="uid://4jgy1a0c87dj" path="res://entities/enemies/bush/bush.tscn" id="16_uohfd"]
 [ext_resource type="PackedScene" path="res://entities/interactables/fall_zone/fall_zone.tscn" id="17_mw7xs"]
 [ext_resource type="Texture2D" uid="uid://cgs12o2hsrhtc" path="res://decoration/estandarte.png" id="20_s4nw2"]
 [ext_resource type="Texture2D" uid="uid://bhcdssj52dqql" path="res://decoration/arma3.png" id="21_o2672"]
 [ext_resource type="Texture2D" uid="uid://qevtygyrr0yc" path="res://decoration/arma2.png" id="22_ji0g8"]
 [ext_resource type="Texture2D" uid="uid://shrb2ih8r44u" path="res://decoration/arma1.png" id="23_35ujt"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_s275v"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_aj5dy"]
 radius = 26.019224
 
 [node name="Level1" type="Node2D" unique_id=961938127]
@@ -67,15 +67,6 @@ tile_set = ExtResource("4_pxnpr")
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=278758741]
 position = Vector2(50, 161)
-
-[node name="Exit" type="Area2D" parent="." unique_id=1020250829]
-position = Vector2(-2166, 352)
-script = ExtResource("8_njp3k")
-metadata/_edit_group_ = true
-
-[node name="Collision" type="CollisionShape2D" parent="Exit" unique_id=563524199]
-position = Vector2(1927, 52)
-shape = SubResource("CircleShape2D_s275v")
 
 [node name="CameraLimits" type="Node2D" parent="." unique_id=1822552657]
 position = Vector2(-697, -3)
@@ -446,3 +437,14 @@ reload_time = 1.0
 [node name="Estandarte2" type="Sprite2D" parent="." unique_id=147768080]
 position = Vector2(-529, 391)
 texture = ExtResource("20_s4nw2")
+
+[node name="Exit" type="Area2D" parent="." unique_id=1612479450]
+position = Vector2(-240, 411)
+script = ExtResource("8_njp3k")
+metadata/_edit_group_ = true
+
+[node name="Collision" type="CollisionShape2D" parent="Exit" unique_id=2128000876]
+shape = SubResource("CircleShape2D_aj5dy")
+
+[node name="EnterPoint" type="Marker2D" parent="Exit" unique_id=1229344542]
+position = Vector2(-14, 0)

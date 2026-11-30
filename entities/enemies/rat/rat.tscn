@@ -64,8 +64,9 @@ size = Vector2(26, 14)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8w0r3"]
 
-[node name="Rat" type="CharacterBody2D" unique_id=1452248541 node_paths=PackedStringArray("rat_animation")]
+[node name="Rat" type="CharacterBody2D" unique_id=1452248541 node_paths=PackedStringArray("hit_box", "rat_animation")]
 script = ExtResource("1_1s822")
+hit_box = NodePath("Hitbox")
 rat_animation = NodePath("RatAnimation")
 max_health = 2
 
@@ -88,5 +89,3 @@ visible = false
 [node name="Collision" type="CollisionShape2D" parent="Hitbox" unique_id=1495836710]
 shape = SubResource("CircleShape2D_8w0r3")
 
-[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
-[connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]

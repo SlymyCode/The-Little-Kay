@@ -115,9 +115,10 @@ scale_max = 5.0
 scale_curve = SubResource("CurveTexture_5jssd")
 color_ramp = SubResource("GradientTexture1D_ioqlv")
 
-[node name="Candle" type="CharacterBody2D" unique_id=343651260 node_paths=PackedStringArray("candle_anim", "damage_particles")]
+[node name="Candle" type="CharacterBody2D" unique_id=343651260 node_paths=PackedStringArray("hit_box", "candle_anim", "damage_particles")]
 collision_mask = 0
 script = ExtResource("1_ncc41")
+hit_box = NodePath("HitBox")
 candle_anim = NodePath("CandleAnim")
 damage_particles = NodePath("DamageParticles")
 death_time = 0.3
@@ -172,7 +173,6 @@ process_material = SubResource("ParticleProcessMaterial_yuiiw")
 position = Vector2(0, 11)
 remote_path = NodePath("../DamageParticles")
 
-[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
 [connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
 [connection signal="body_entered" from="AwakeningArea" to="." method="_on_awakening_area_body_entered"]
 [connection signal="body_exited" from="AwakeningArea" to="." method="_on_awakening_area_body_exited"]

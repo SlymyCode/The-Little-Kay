@@ -81,12 +81,14 @@ size = Vector2(18, 22)
 [sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
 radius = 150.0
 
-[node name="MortarPlant" type="CharacterBody2D" node_paths=PackedStringArray("animator", "sprite")]
+[node name="MortarPlant" type="CharacterBody2D" node_paths=PackedStringArray("hit_box", "animator", "sprite")]
 collision_layer = 5
 script = ExtResource("1_mortar")
+hit_box = NodePath("HitBox")
 projectile = ExtResource("2_shell")
 animator = NodePath("PlantAnimation")
 sprite = NodePath("Pivot/PlantSprite")
+knockback_strength = 125.0
 
 [node name="Pivot" type="Node2D" parent="."]
 
@@ -123,5 +125,3 @@ shape = SubResource("RectangleShape2D_hitbox")
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
-[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
-[connection signal="area_exited" from="HitBox" to="." method="_on_hit_box_area_exited"]

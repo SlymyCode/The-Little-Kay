@@ -38,6 +38,8 @@ func _ready() -> void:
 		_music_players.append(player)
 	_music = _music_players[0]
 
+## Con `random_pitch` el pitch varía al azar alrededor del que se le pasa (entre x0.8 y x1.4)
+## y el volumen un poquito, así los sonidos que se repiten mucho no suenan siempre iguales.
 func play_fx(audio: String, volume: float = 0.0, pitch: float = 1.0, random_pitch: bool = false) -> void:
 	var stream: AudioStream = sfx_list.get(audio)
 	if stream == null:
@@ -50,7 +52,7 @@ func play_fx(audio: String, volume: float = 0.0, pitch: float = 1.0, random_pitc
 	player.volume_db = volume
 	player.pitch_scale = pitch
 	if random_pitch:
-		player.pitch_scale = randf_range(0.8, 1.4)
+		player.pitch_scale = pitch * randf_range(0.8, 1.4)
 		player.volume_db += randf_range(-1, 1)
 	add_child(player)
 	player.play()
@@ -72,12 +74,27 @@ func play_level_music() -> void:
 	_crossfade_to(_next_level_song(), level_music_volume_db)
 
 
-func stop_music() -> void:
+## Música que suena una sola vez y arranca de una, sin fundido (la de las cutscenes).
+func play_once(stream: AudioStream, volume_db: float = 0.0) -> void:
+	current_music = ""
+	_kill(_fade)
+	_kill(_pitch_tween)
+	_set_music_pitch(1.0)
+	for player in _music_players:
+		player.stop()
+	_music.stream = _with_loop(stream, false)
+	_music.volume_db = volume_db
+	_music.play()
+
+## Baja la música hasta que no se oye y la para. Sin `fade_time` usa stop_fade_time.
+func stop_music(fade_time: float = -1.0) -> void:
+	if fade_time < 0.0:
+		fade_time = stop_fade_time
 	current_music = ""
 	_kill(_fade)
 	_fade = create_tween().set_parallel()
 	for player in _music_players:
-		_fade.tween_property(player, "volume_linear", 0.0, stop_fade_time)
+		_fade.tween_property(player, "volume_linear", 0.0, fade_time)
 	_fade.chain().tween_callback(func():
 		for player in _music_players:
 			player.stop())

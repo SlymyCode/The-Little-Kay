@@ -40,20 +40,14 @@ var direction: float
 var jumps_performed: int = 0
 var current_hp: int
 var last_respawn_pos: Vector2
-var time_repairing: float = 0
 var knockback: Vector2 = Vector2.ZERO
 var knockback_timer: float = 0
-var invincibility_timer: float = 0 # i-frames después de un golpe, y también traba para los estados Dead / Hazard / puerta
+var invincibility_timer: float = 0 # i-frames después de un golpe
 
 var effects: StatusEffects # pociones y ralentización
 var potion_fx: PotionFx
 var colliding_with_ceiling: bool = false
-var flash_active: bool = false
 var flash_id: int = 0
-var repair_ticks: int = 7
-var pitch_start: float = 0.225
-var pitch_end: float = 0.725
-var last_tick: int = -1
 var time_on_ground: float = 0
 var is_first_frame: bool = true
 var can_move = true
@@ -61,10 +55,12 @@ var coyote_timer: float = 0.0
 var can_turn: bool = true
 var energy: int = 0
 var current_exit: Exit
+var _hit_stops: int = 0
 
-# estados en los que no se puede atacar ni hacer parry
-const BUSY_STATES: Array[String] = ["Attack", "Parry", "Knockback", "Dead", "VoidFall", "Hazard", "EnterDoor"]
-const DYING_STATES: Array[String] = ["Dead", "VoidFall", "Hazard", "EnterDoor"]
+const KNOCKBACK_TIME := 0.12 # lo que dura el empuje de un golpe
+
+const ACTION_STATES: Array[String] = ["Attack", "Parry", "Knockback"]
+const DYING_STATES: Array[String] = ["Dead", "VoidFall", "Hazard", "EnterDoor"] # incluye entrar a la puerta
 
 func _ready() -> void:
 	add_to_group("player") # el HUD encuentra al player con este grupo
@@ -85,12 +81,8 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	effects.update_always(delta)
-	if !can_move and state_machine.current_state.name == "EnterDoor":
-		velocity = get_gravity() * delta * 10
-		move_and_slide()
-		return
-	elif !can_move:
-		# los estados de muerte terminan solos, cuando la pantalla ya está tapada y el player volvió
+	if not can_move:
+		# los estados de muerte y la puerta terminan solos; si estaba en otro, queda quieto en Idle
 		if not is_dying():
 			state_machine.change_state("Idle")
 		velocity = get_gravity() * delta * 10
@@ -117,9 +109,9 @@ func _physics_process(delta: float) -> void:
 
 	if current_hp <= 0:
 		state_machine.change_state("Dead")
-	elif not str(state_machine.current_state.name) in BUSY_STATES:
+	elif not is_busy():
 		if is_on_floor() and can_use_exit() and Input.is_action_just_pressed("move_up"):
-			state_machine.change_state("EnterDoor") # va antes del salto porque la W también salta
+			current_exit.use(self) # va antes del salto porque la W también salta
 		elif Input.is_action_just_pressed("attack"):
 			state_machine.change_state("Attack")
 		elif Input.is_action_just_pressed("parryaction"):
@@ -180,40 +172,6 @@ func can_repair() -> bool:
 		and Input.is_action_pressed("repair_action")
 	)
 
-func repair(delta: float) -> void:
-	if current_hp < max_hp:
-		time_repairing += delta
-		
-		var progress = clamp(time_repairing / repair_time, 0.0, 1.0)
-		var tick = min(int(progress * repair_ticks), repair_ticks - 1)
-
-		if tick > last_tick:
-			last_tick = tick
-			var t = float(tick) / float(max(repair_ticks - 1, 1))
-			var pitch = lerp(pitch_start, pitch_end, t)
-			AudioManager.play_fx("regen_sound", -8, pitch, false)
-			var tween = create_tween()
-			tween.tween_property(self, "modulate", Color(13.514, 2.166, 1.661), 0.1)
-			tween.tween_property(self, "modulate", Color.WHITE, 0.1)
-
-		if time_repairing >= repair_time:
-			current_hp += 1
-			Events.health_updated.emit(current_hp)
-			add_energy(-max_energy)
-			AudioManager.play_fx("regen_finished_sound", -12, 0.8, false)
-			var tween = create_tween()
-			tween.set_trans(Tween.TRANS_QUAD)
-			tween.tween_property(self, "modulate", Color(2.438, 1.085, 1.289, 1.0), 0.2)
-			tween.tween_property(self, "modulate", Color.WHITE, 0.2)
-			time_repairing = 0
-			last_tick = -1
-	else:
-		cancel_repair()
-
-func cancel_repair() -> void:
-	time_repairing = 0
-	last_tick = -1
-
 # Energía
 
 func add_energy(amount: int) -> void:
@@ -228,19 +186,32 @@ func _on_enemy_killed() -> void:
 	add_energy(kill_energy)
 
 func can_use_exit() -> bool:
-	return is_instance_valid(current_exit) and current_exit.can_complete
+	return is_instance_valid(current_exit)
 
 # Vida
 
 func is_dying() -> bool:
-	return str(state_machine.current_state.name) in DYING_STATES
+	return _state() in DYING_STATES
+
+# atacando, haciendo parry, empujado o muriendo: no puede arrancar otra acción
+func is_busy() -> bool:
+	return is_dying() or _state() in ACTION_STATES
+
+func _state() -> String:
+	return state_machine.current_state.name
+
+## Al morir o caer al vacío: se pierden la energía y los efectos, y la música se frena.
+func start_dying() -> void:
+	AudioManager.slow_down_music()
+	reset_energy()
+	effects.clear()
 
 func revive() -> void:
 	invincibility_timer = 0.0
 	current_hp = max_hp
 	Events.health_updated.emit(current_hp)
 
-# Zona void: el nivel se reinicia
+# Zona void: vuelve al último checkpoint
 func fall_into_void() -> void:
 	if not is_dying():
 		state_machine.change_state("VoidFall")
@@ -250,36 +221,38 @@ func hazard_hit(damage: int) -> void:
 	if is_dying():
 		return
 	if effects.invincibility_potion_timer <= 0.0: # con la poción no hay daño, pero igual vuelve al checkpoint
-		current_hp -= damage
-		Events.health_updated.emit(current_hp)
-		Events.camera_shake_requested.emit(hit_shake_strength, hit_shake_duration)
-		apply_flash_fx("full")
+		_lose_hp(damage)
 	if current_hp > 0:
 		state_machine.change_state("Hazard")
 
+## Congela el juego un instante. Si se juntan varios, el juego vuelve recién cuando termina el último.
 func hit_stop(duration: float) -> void:
+	_hit_stops += 1
 	Engine.time_scale = 0.0001
 	await get_tree().create_timer(duration, true, false, true).timeout
-	Engine.time_scale = 1
+	_hit_stops -= 1
+	if _hit_stops == 0:
+		Engine.time_scale = 1.0
 
 func receive_damage(damage_dealt: int):
 	if not is_invulnerable():
-		cancel_repair()
 		invincibility_timer = invincibility_duration
-		Engine.time_scale = 0.0001
-		await get_tree().create_timer(pause_duration, true, false, true).timeout
-		Engine.time_scale = 1
-		current_hp -= damage_dealt
-		Events.health_updated.emit(current_hp)
-		Events.camera_shake_requested.emit(hit_shake_strength, hit_shake_duration)
-		apply_flash_fx("full")
+		await hit_stop(pause_duration)
+		_lose_hp(damage_dealt)
 		await get_tree().create_timer(0.1).timeout
 		damage_particles_left.emitting = true
 		damage_particles_right.emitting = true
 
-# Invulnerable al daño y al empuje: después de un golpe (invincibility_timer) o con la poción.
+# lo que pasa con cualquier golpe: pierde vida, tiembla la cámara y Kay parpadea
+func _lose_hp(damage: int) -> void:
+	current_hp -= damage
+	Events.health_updated.emit(current_hp)
+	Events.camera_shake_requested.emit(hit_shake_strength, hit_shake_duration)
+	apply_flash_fx("full")
+
+# Invulnerable al daño y al empuje: después de un golpe, con la poción o mientras muere / entra a la puerta.
 func is_invulnerable() -> bool:
-	return invincibility_timer > 0.0 or effects.invincibility_potion_timer > 0.0
+	return invincibility_timer > 0.0 or effects.invincibility_potion_timer > 0.0 or is_dying()
 
 func apply_knockback(knockback_direction: Vector2, force: float, knockback_duration: float):
 	if not is_invulnerable():
@@ -294,7 +267,6 @@ func apply_flash_fx(flash_type: String):
 		"full":
 			flash_id += 1
 			var current_flash = flash_id
-			flash_active = true
 			flash_animator.seek(0.5, true)
 			AudioManager.play_fx("hit_body_sound", -3, 1, true)
 			for i in 7:
@@ -302,7 +274,6 @@ func apply_flash_fx(flash_type: String):
 				await flash_animator.animation_finished
 				if current_flash != flash_id:
 					return
-			flash_active = false
 		"top":
 			if flash_animator.is_playing():
 				return

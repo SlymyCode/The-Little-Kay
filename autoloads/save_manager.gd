@@ -3,15 +3,9 @@ extends Node
 signal save_game_notification(save_dict: Dictionary)
 
 const SAVE_CONFIG_PATH := "user://save_config_file.tlk"
-const OLD_SAVE_PATH := "user://save_game_file.tlk" # el guardado único de antes de los slots
 
 var current_slot := -1 # slot de la partida que se está jugando, ahí escribe "Guardar partida"
 var slot_to_load := -1 # lo elige el menú principal y el LevelController lo carga al arrancar
-
-func _ready() -> void:
-	# el guardado viejo pasa a ser el primer slot, así nadie pierde su partida
-	if FileAccess.file_exists(OLD_SAVE_PATH) and not FileAccess.file_exists(_slot_path(0)):
-		DirAccess.rename_absolute(OLD_SAVE_PATH, _slot_path(0))
 
 func save_config(settings: Dictionary) -> void:
 	_write(SAVE_CONFIG_PATH, settings)

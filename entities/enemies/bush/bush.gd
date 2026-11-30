@@ -5,8 +5,5 @@ extends ShooterPlant
 
 
 func shoot() -> void:
-	var shot: BushProjectile = projectile.instantiate()
+	var shot: BushProjectile = _spawn_projectile(%SpawnPoint.global_position)
 	shot.direction = Vector2(-scale.x, 0)
-	shot.shooter = self
-	get_parent().add_child(shot) # hija del nivel, así desaparece cuando el nivel se recarga
-	shot.global_position = %SpawnPoint.global_position

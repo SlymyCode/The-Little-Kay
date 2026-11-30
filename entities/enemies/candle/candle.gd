@@ -1,18 +1,17 @@
 extends Enemy
-
-@export var knockback_strength: float = 100
+## Se despierta cuando el player se acerca y, cuando entra en su ActivationArea, se le tira encima.
+## Se rompe al tocar al player o el piso.
 
 @export var candle_anim: AnimationPlayer
 @export var damage_particles: GPUParticles2D
 
-var dying: bool = false
 var player: Player
-var player_colliding: Player
 var attack: bool = false
 var awake: bool = false
 var transitioning: bool = false
 
 func _physics_process(delta: float) -> void:
+	super(delta)
 	if attack and awake:
 		velocity += get_gravity() * delta / 2
 
@@ -35,14 +34,11 @@ func _transition(to_awake: bool) -> void:
 	awake = to_awake
 	transitioning = false
 
-func die () -> void:
-	if dying: # puede chocar y recibir un golpe al mismo tiempo
+func die() -> void:
+	if dead:
 		return
-	dying = true
-	dead = true
 	damage_particles.emitting = true
-	damage_particles.reparent(get_tree().root)
-	Events.pixel_perfect_requested.emit(damage_particles, "pixel_perfect_front")
+	Events.pixel_perfect_requested.emit(damage_particles, PixelPerfectLayer.FRONT) # esto la saca de la vela, así no se borra con ella
 	damage_particles.finished.connect(damage_particles.queue_free)
 	super() # y se desintegra como los demás
 
@@ -54,13 +50,9 @@ func _on_awakening_area_body_exited(body: Node2D) -> void:
 	if body is Player:
 		player = null
 
-func _on_hit_box_area_entered(area: Area2D) -> void:
-	if area.is_in_group("player_hurtbox") :
-		player_colliding = area.get_parent()
-		var knockback_direction = global_position.direction_to(player_colliding.global_position)
-		player_colliding.apply_knockback(knockback_direction, knockback_strength, 0.12)
-		player_colliding.receive_damage(1)
-		die()
+func _hurt_player(target: Player) -> void:
+	super(target)
+	die()
 
 func _on_hit_box_body_entered(body: Node2D) -> void:
 	if body is TileMapLayer or body is MovingPlatform:

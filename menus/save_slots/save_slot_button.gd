@@ -28,7 +28,9 @@ func _input(event: InputEvent) -> void:
 
 func show_save(number: int, save: Dictionary) -> void:
 	slot_name_label.text = "Partida %d" % number
-	if save.has("game"):
+	if save.has("game") and save["game"].get("completed", false):
+		info_label.text = "Completada"
+	elif save.has("game"):
 		info_label.text = "Nivel %d" % (int(save["game"].get("level_index", 0)) + 1)
 	else:
 		info_label.text = "Vacía"

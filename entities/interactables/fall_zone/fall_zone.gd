@@ -1,8 +1,8 @@
 class_name FallZone
 extends Area2D
 
-# VOID:   el player se cae de la pantalla (la cámara deja de seguirlo), se pone negro y el nivel
-#         arranca de cero, sin checkpoints.
+# VOID:   el player se cae de la pantalla (la cámara deja de seguirlo), se pone negro y vuelve
+#         al último checkpoint, igual que al morir.
 # HAZARD: para pozos con pinchos y eso. El player pierde vida, la pantalla parpadea en negro
 #         y vuelve al último checkpoint. El nivel no se recarga.
 enum Mode { VOID, HAZARD }

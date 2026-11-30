@@ -8,11 +8,6 @@ extends Enemy
 @export_range(0, 2) var attack_speed: float = 1.0
 @export_range(0, 10, 0.05, "or_greater", "suffix:s") var reload_time: float = 1.5
 
-@export_group("Contact")
-@export var collision_damage: int = 1
-@export var knockback_strength: float = 125.0
-
-@export_group("")
 @export var projectile: PackedScene
 @export var animator: AnimationPlayer
 @export var sprite: Sprite2D
@@ -20,7 +15,6 @@ extends Enemy
 var target: Player
 var attacking := false
 var reload_left := 0.0
-var player_colliding: Player
 
 
 func _ready() -> void:
@@ -30,21 +24,26 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	super(delta)
 	reload_left -= delta
 	if target and not attacking:
 		_face_target() # solo entre ataques, si se gira mientras se abre parece que se traba
 		if reload_left <= 0.0:
 			_start_attack()
 
-	if player_colliding:
-		var knockback_direction := global_position.direction_to(player_colliding.global_position)
-		player_colliding.apply_knockback(knockback_direction, knockback_strength, 0.12)
-		player_colliding.receive_damage(collision_damage)
-
 
 ## La llama la animación de ataque.
 func shoot() -> void:
 	pass
+
+
+## Crea una semilla en `at`, hija del nivel (así desaparece cuando el nivel se recarga).
+func _spawn_projectile(at: Vector2) -> EnemyProjectile:
+	var shot: EnemyProjectile = projectile.instantiate()
+	shot.shooter = self
+	get_parent().add_child(shot)
+	shot.global_position = at
+	return shot
 
 
 ## Para las plantas que se giran hacia el player.
@@ -90,13 +89,3 @@ func _on_detection_area_body_entered(body: Node2D) -> void:
 func _on_detection_area_body_exited(body: Node2D) -> void:
 	if body is Player:
 		target = null
-
-
-func _on_hit_box_area_entered(area: Area2D) -> void:
-	if area.is_in_group("player_hurtbox"):
-		player_colliding = area.get_parent()
-
-
-func _on_hit_box_area_exited(area: Area2D) -> void:
-	if area.is_in_group("player_hurtbox"):
-		player_colliding = null

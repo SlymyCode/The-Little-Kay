@@ -25,32 +25,42 @@ extends MovingPlatform
 func _offset_at(time_moving: float) -> Vector2:
 	if distance <= 0.0 or speed <= 0.0:
 		return Vector2.ZERO
-	var move_time := distance / speed
-	var progress := clampf(time_moving / move_time, 0.0, 1.0)
-	if return_trip:
-		var t := fposmod(time_moving, 2.0 * (move_time + wait_time))
-		var back := t - (move_time + wait_time) # > 0 mientras vuelve
-		progress = clampf(t / move_time, 0.0, 1.0) if back < 0.0 else 1.0 - clampf(back / move_time, 0.0, 1.0)
-	progress = lerpf(progress, smoothstep(0.0, 1.0, progress), smoothing)
+	var progress := _progress_at(time_moving)
+	progress = lerpf(progress, smoothstep(0.0, 1.0, progress), smoothing) # frena suave en las puntas
 	return direction.normalized() * distance * progress
 
-func _loop_time() -> float:
+# dónde está: 0 = en el punto de partida, 1 = en la otra punta
+func _progress_at(t: float) -> float:
+	var move_time := distance / speed
+	if t < move_time:
+		return t / move_time # va
+	if not return_trip:
+		return 1.0 # llegó y se queda ahí
+	if t < move_time + wait_time:
+		return 1.0 # espera en la otra punta
+	if t < 2.0 * move_time + wait_time:
+		return 1.0 - (t - move_time - wait_time) / move_time # vuelve
+	return 0.0 # espera en el punto de partida
+
+# ida, pausa, vuelta y pausa
+func _lap_time() -> float:
 	if not return_trip or speed <= 0.0:
 		return 0.0
 	return 2.0 * (distance / speed + wait_time)
 
-func _end_time() -> float:
-	if return_trip or speed <= 0.0:
-		return INF
-	return distance / speed
-
-func _skip_pauses(time_moving: float) -> float:
+# vuelve a casa sin hacer las pausas
+func _time_toward_home(t: float, step: float) -> float:
+	if speed <= 0.0:
+		return 0.0
 	var move_time := distance / speed
-	if time_moving >= 2.0 * move_time + wait_time:
-		return 0.0 # esperando al principio: ya está en casa
-	if time_moving > move_time and time_moving < move_time + wait_time:
-		return move_time # esperando al final: vuelve enseguida
-	return time_moving
+	if t <= move_time:
+		return t - step # iba para la otra punta: retrocede
+	if not return_trip or t < move_time + wait_time:
+		return move_time - step # estaba en la otra punta: arranca a volver ya
+	var back_home := 2.0 * move_time + wait_time # cuando termina el viaje de vuelta
+	if t < back_home:
+		return t + step if t + step < back_home else 0.0 # ya venía volviendo: sigue
+	return 0.0 # esperando en el punto de partida: ya está
 
 func _draw() -> void:
 	if not Engine.is_editor_hint():

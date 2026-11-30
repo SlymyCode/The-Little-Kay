@@ -5,6 +5,7 @@ signal pixel_perfect_requested(node: Node, group_name: String) # PixelPerfectLay
 signal max_health_updated(max_health: int)
 signal health_updated(current_health: int)
 signal level_completed
+signal princess_rescued
 signal player_died
 signal player_fell
 signal hazard_respawn

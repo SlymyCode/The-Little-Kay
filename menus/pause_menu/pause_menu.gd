@@ -7,8 +7,7 @@ extends CanvasLayer
 @export var continue_button: CustomButton
 
 func _ready() -> void:
-	await get_tree().create_timer(1.2).timeout
-	settings.hidden.connect(func(): _show_pause_menu(true))
+	settings.hidden.connect(_on_settings_hidden)
 
 func _process(_delta: float) -> void:
 	var paused := get_tree().paused
@@ -40,6 +39,11 @@ func _show_pause_menu(shown: bool) -> void:
 func _on_continue_pressed() -> void:
 	_set_paused(false)
 
+# al cerrar los settings vuelve el menú de pausa (si se cierran por otra cosa, no)
+func _on_settings_hidden() -> void:
+	if get_tree().paused:
+		_show_pause_menu(true)
+
 func _on_settings_pressed() -> void:
 	_show_pause_menu(false)
 	settings.show()
@@ -49,4 +53,4 @@ func _on_save_game_pressed() -> void:
 
 func _on_main_menu_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://menus/main_menu/main_menu.tscn")
+	get_tree().change_scene_to_file(LevelController.MAIN_MENU_SCENE)

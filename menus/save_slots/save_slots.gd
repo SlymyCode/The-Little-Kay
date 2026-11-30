@@ -68,7 +68,6 @@ func _on_slot_pressed(slot: int) -> void:
 	SaveManager.current_slot = slot
 	if mode == Mode.LOAD:
 		SaveManager.slot_to_load = slot
-	AudioManager.play_level_music()
 	get_tree().change_scene_to_file(game_scene_path)
 
 
@@ -115,9 +114,10 @@ func _link_focus() -> void:
 		if not slot.disabled:
 			chain.append(slot)
 	chain.append(back_button)
+	var last := chain.size() - 1
 	for i in chain.size():
-		var above := chain[i - 1]
-		var below := chain[(i + 1) % chain.size()]
+		var above := chain[i - 1] if i > 0 else chain[last] # desde el primero, arriba va al último
+		var below := chain[i + 1] if i < last else chain[0] # y desde el último, abajo va al primero
 		var row: Array[Control] = [chain[i]]
 		if chain[i] is SaveSlotButton:
 			row.append(delete_buttons[slots.find(chain[i])])

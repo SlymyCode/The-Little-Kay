@@ -2,7 +2,8 @@
 class_name MovingPlatform
 extends AnimatableBody2D
 ## Base de las plataformas que se mueven: la activación, el delay y llevar al player encima.
-## Cada subclase solo dice dónde está la plataforma en cada momento (_offset_at).
+## Cada subclase dice dónde está la plataforma en cada momento (_offset_at), cuánto dura una vuelta
+## (_lap_time) y cómo vuelve a casa en WHILE_STANDING_RETURN (_time_toward_home).
 ## El nodo tiene que estar donde arranca la plataforma.
 
 enum Activation {
@@ -32,7 +33,7 @@ const PREVIEW_COLOR := Color(0.3, 0.8, 1.0, 0.8) # preview del recorrido en el e
 ## El player la atraviesa saltando desde abajo y solo se para arriba.
 @export var one_way := false
 
-var _time := 0.0
+var _time := 0.0 # start_delay + cuánto se movió (dentro de la vuelta actual)
 var _origin := Vector2.ZERO
 var _touched := false
 var _time_off := 0.0 # tiempo desde que el player se bajó (WHILE_STANDING_RETURN)
@@ -58,40 +59,38 @@ func _physics_process(delta: float) -> void:
 	else:
 		_time_off = 0.0
 		if _is_active():
-			_time += delta
+			_move_forward(delta)
 	position = _origin + _offset_at(maxf(_time - start_delay, 0.0))
+
+func _move_forward(delta: float) -> void:
+	_time += delta
+	# al completar una vuelta empieza a contar de nuevo, así _time siempre dice en qué parte de la vuelta está
+	var lap := _lap_time()
+	if lap > 0.0 and _time - start_delay >= lap:
+		_time -= lap
+
+# vuelve por el recorrido hasta donde arrancó (cada plataforma dice por dónde, en _time_toward_home)
+func _go_back(step: float) -> void:
+	var moving := _time - start_delay
+	if moving > 0.0:
+		moving = _time_toward_home(moving, step)
+	if moving > 0.0:
+		_time = start_delay + moving
+	else:
+		_time = 0.0 # ya está en casa: la próxima vez el start_delay cuenta de nuevo
 
 ## Cuánto se movió desde donde arrancó después de `time` segundos de movimiento.
 func _offset_at(_time_moving: float) -> Vector2:
 	return Vector2.ZERO
 
 ## Lo que dura una vuelta, para recorridos que terminan donde empiezan (0 = no da vueltas).
-func _loop_time() -> float:
+func _lap_time() -> float:
 	return 0.0
 
-## Después de este tiempo deja de moverse por el recorrido (INF = nunca para).
-func _end_time() -> float:
-	return INF
-
-## Para que un recorrido se saltee las pausas al volver (no tiene que esperar en la punta antes de volver).
-func _skip_pauses(time_moving: float) -> float:
-	return time_moving
-
-# Lleva `_time` de vuelta al principio del recorrido. Deshace como mucho una vuelta, y si ya hizo
-# más de media vuelta sigue para adelante hasta terminarla, porque por ahí es más corto.
-func _go_back(step: float) -> void:
-	var moving := minf(_time - start_delay, _end_time())
-	if moving <= 0.0:
-		_time = 0.0 # de vuelta en casa: la próxima vez el start_delay cuenta de nuevo
-		return
-	var target := 0.0
-	var loop := _loop_time()
-	if loop > 0.0:
-		moving = _skip_pauses(fposmod(moving, loop)) # mismo lugar del recorrido
-		if moving > loop / 2.0:
-			target = loop
-	moving = move_toward(moving, target, step)
-	_time = 0.0 if is_equal_approx(moving, target) else start_delay + moving
+## Cuando vuelve a casa: dónde va a estar el recorrido (en tiempo) después de moverse `step` más.
+## 0 o menos = ya llegó. Por defecto rebobina: hace el mismo camino para atrás.
+func _time_toward_home(time_moving: float, step: float) -> float:
+	return time_moving - step
 
 func _is_active() -> bool:
 	match activation:

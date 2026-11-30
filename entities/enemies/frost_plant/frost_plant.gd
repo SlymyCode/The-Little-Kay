@@ -38,18 +38,12 @@ func shoot() -> void: # la llama la animación de ataque
 	_spawn_seed(-1.0)
 	_spawn_seed(1.0)
 
-func _spawn_seed(side: float) -> FrostProjectile:
-	var shell: FrostProjectile = projectile.instantiate()
-	shell.shooter = self
-	shell.gravity = shot_gravity
+func _spawn_seed(side: float) -> void:
+	var distance := maxf(landing_distance + randf_range(-landing_spread, landing_spread), 0.0)
+	var shell: FrostProjectile = _spawn_shell(_landing_point(side, distance))
 	shell.slow_multiplier = slow_multiplier
 	shell.slow_time = slow_time
 	shell.puddle_time = puddle_time
-	var distance := maxf(landing_distance + randf_range(-landing_spread, landing_spread), 0.0)
-	shell.velocity = launch_velocity(spawn_point.global_position, _landing_point(side, distance))
-	get_parent().add_child(shell)
-	shell.global_position = spawn_point.global_position
-	return shell
 
 func _landing_point(side: float, distance: float) -> Vector2:
 	return global_position + Vector2(side * distance, 0.0) # el origen está en el piso

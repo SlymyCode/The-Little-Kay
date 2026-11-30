@@ -25,10 +25,17 @@ func _offset_at(time_moving: float) -> Vector2:
 	return (Vector2.from_angle(angle) - Vector2.from_angle(start)) * radius
 
 
-func _loop_time() -> float:
+func _lap_time() -> float:
 	if speed <= 0.0:
 		return 0.0
 	return TAU * radius / speed
+
+# vuelve a casa por el lado más corto del círculo
+func _time_toward_home(t: float, step: float) -> float:
+	var lap := _lap_time()
+	if t > lap / 2.0: # le falta menos de media vuelta: la termina
+		return t + step if t + step < lap else 0.0
+	return t - step # si no, retrocede
 
 
 func _draw() -> void:

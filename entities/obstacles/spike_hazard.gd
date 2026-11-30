@@ -13,7 +13,7 @@ const MIN_PUSH_SPEED := 10.0 # por debajo de esto el player cuenta como quieto
 @export var damage: int = 1
 ## Fuerza del empuje. Lo empuja para el lado contrario de donde venía.
 @export_range(0, 400, 1, "or_greater") var knockback_strength: float = 120.0
-@export_range(0.0, 1.0, 0.01, "or_greater", "suffix:s") var knockback_time: float = 0.12
+@export_range(0.0, 1.0, 0.01, "or_greater", "suffix:s") var knockback_time: float = Player.KNOCKBACK_TIME
 ## Activado: en vez de empujar funciona como una fall zone HAZARD: pierde `damage` de vida,
 ## la pantalla parpadea en negro y vuelve al último checkpoint. El knockback no se usa.
 @export var hazard_respawn := false

@@ -424,7 +424,7 @@ size = Vector2(12, 2)
 radius = 22.022715
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
-size = Vector2(41, 20)
+size = Vector2(31, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_35srt"]
 
@@ -622,7 +622,7 @@ debug_color = Color(0.5975209, 0.5411475, 0.18252495, 0.41960785)
 collision_layer = 0
 
 [node name="AttackCollision" type="CollisionShape2D" parent="AttackArea" unique_id=102663561]
-position = Vector2(16.5, 4)
+position = Vector2(21.5, 4)
 shape = SubResource("RectangleShape2D_attack")
 debug_color = Color(0.9, 0.6, 0.1, 0.3)
 

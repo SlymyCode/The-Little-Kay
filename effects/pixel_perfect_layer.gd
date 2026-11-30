@@ -1,6 +1,8 @@
 extends CanvasLayer
 class_name PixelPerfectLayer
 
+const FRONT := "pixel_perfect_front" # la capa de adelante del nivel
+
 @export var main_camera: Camera2D
 @export var pp_camera: Camera2D
 @export var pixel_perfect_group: String

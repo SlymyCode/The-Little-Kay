@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cplflrbw62r0g"
-path="res://.godot/imported/btnGameDesign.png-14b04ff75beeac08d4dc10be5b9dba1b.ctex"
+path="res://.godot/imported/btnGameDesign.png-df731fdc9c7669a5f56b5966234ab086.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/images/Buttons/credits_buttons/btnGameDesign.png"
-dest_files=["res://.godot/imported/btnGameDesign.png-14b04ff75beeac08d4dc10be5b9dba1b.ctex"]
+source_file="res://menus/images/buttons/credits_buttons/btnGameDesign.png"
+dest_files=["res://.godot/imported/btnGameDesign.png-df731fdc9c7669a5f56b5966234ab086.ctex"]
 
 [params]
 

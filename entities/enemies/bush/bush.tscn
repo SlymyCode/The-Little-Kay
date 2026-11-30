@@ -81,9 +81,10 @@ size = Vector2(137, 51)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
 size = Vector2(18, 10)
 
-[node name="Bush" type="CharacterBody2D" unique_id=331965848 node_paths=PackedStringArray("animator", "sprite")]
+[node name="Bush" type="CharacterBody2D" unique_id=331965848 node_paths=PackedStringArray("hit_box", "animator", "sprite")]
 collision_layer = 5
 script = ExtResource("1_vm6b0")
+hit_box = NodePath("HitBox")
 attack_speed = 0.75
 reload_time = 0.0
 knockback_strength = 175.0
@@ -124,5 +125,3 @@ shape = SubResource("RectangleShape2D_8w0r3")
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
-[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
-[connection signal="area_exited" from="HitBox" to="." method="_on_hit_box_area_exited"]

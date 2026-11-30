@@ -20,10 +20,6 @@ const PREVIEW_COLOR := Color(1.0, 0.55, 0.3, 0.8)
 ## Cuánto espera en idle en cada punta.
 @export_range(0, 10, 0.05, "or_greater", "suffix:s") var wait_time: float = 1.2
 
-@export_group("Damage")
-@export var collision_damage: int = 1
-@export var knockback_strength: float = 100.0
-
 @export_group("")
 @export var rat_animation: AnimationPlayer
 
@@ -34,7 +30,6 @@ var point_a: float
 var point_b: float
 var target_x: float
 var wait_left := 0.0
-var player_colliding: Player
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -51,6 +46,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
+	super(delta)
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -68,11 +64,6 @@ func _physics_process(delta: float) -> void:
 				target_x = point_a if target_x == point_b else point_b
 				_set_mode(Mode.WALKING)
 
-	if player_colliding:
-		var knockback_direction := global_position.direction_to(player_colliding.global_position)
-		player_colliding.apply_knockback(knockback_direction, knockback_strength, 0.12)
-		player_colliding.receive_damage(collision_damage)
-
 	move_and_slide()
 
 func _set_mode(new_mode: Mode) -> void:
@@ -85,14 +76,6 @@ func _set_mode(new_mode: Mode) -> void:
 			velocity.x = 0.0
 			wait_left = wait_time
 			rat_animation.play("idle")
-
-func _on_hitbox_area_entered(area: Area2D) -> void:
-	if area.is_in_group("player_hurtbox"):
-		player_colliding = area.get_parent()
-
-func _on_hitbox_area_exited(area: Area2D) -> void:
-	if area.is_in_group("player_hurtbox"):
-		player_colliding = null
 
 func _draw() -> void:
 	if not Engine.is_editor_hint():

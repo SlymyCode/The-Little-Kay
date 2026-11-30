@@ -24,7 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://qevtygyrr0yc" path="res://decoration/arma2.png" id="22_mlrr8"]
 [ext_resource type="Texture2D" uid="uid://shrb2ih8r44u" path="res://decoration/arma1.png" id="23_nmujd"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_s275v"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_ocnyx"]
 radius = 26.019224
 
 [node name="Level1" type="Node2D" unique_id=961938127]
@@ -76,15 +76,6 @@ position = Vector2(50, 161)
 [node name="JumpPotion" parent="." unique_id=427932296 instance=ExtResource("10_vic3f")]
 position = Vector2(181, 131)
 duration = 10.0
-
-[node name="Exit" type="Area2D" parent="." unique_id=1020250829]
-position = Vector2(-1544, -956)
-script = ExtResource("9_78f4c")
-metadata/_edit_group_ = true
-
-[node name="Collision" type="CollisionShape2D" parent="Exit" unique_id=563524199]
-position = Vector2(1927, 52)
-shape = SubResource("CircleShape2D_s275v")
 
 [node name="CameraLimits" type="Node2D" parent="." unique_id=1822552657]
 position = Vector2(-13, -943)
@@ -281,3 +272,14 @@ texture = ExtResource("22_mlrr8")
 position = Vector2(1008, -432)
 rotation = 1.5707964
 texture = ExtResource("23_nmujd")
+
+[node name="Exit" type="Area2D" parent="." unique_id=304549687]
+position = Vector2(382, -900)
+script = ExtResource("9_78f4c")
+metadata/_edit_group_ = true
+
+[node name="Collision" type="CollisionShape2D" parent="Exit" unique_id=1332634518]
+shape = SubResource("CircleShape2D_ocnyx")
+
+[node name="EnterPoint" type="Marker2D" parent="Exit" unique_id=1809714227]
+position = Vector2(-14, 0)

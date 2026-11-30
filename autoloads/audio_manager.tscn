@@ -20,6 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://cg8qjac2kylb4" path="res://sound_effects/pause_menu.mp3" id="16_tw6on"]
 [ext_resource type="AudioStream" uid="uid://cyfc7c1v3011t" path="res://music/song_2_levels.wav" id="18_d4kwn"]
 [ext_resource type="AudioStream" uid="uid://dda30q8ets6fc" path="res://music/main_title_game.wav" id="20_e70gk"]
+[ext_resource type="AudioStream" path="res://sound_effects/typing_placeholder.wav" id="23_typing"]
 
 [node name="AudioManager" type="Node2D" unique_id=1272728578]
 process_mode = 3
@@ -29,6 +30,7 @@ sfx_list = Dictionary[String, AudioStream]({
 "checkpoint_sound": ExtResource("9_tp26y"),
 "click_sound": ExtResource("14_tw6on"),
 "counter_click_sound": ExtResource("22_counter"),
+"typing_sound": ExtResource("23_typing"),
 "damage_sound": ExtResource("12_d4kwn"),
 "fall_sound": ExtResource("2_plitr"),
 "hit_body_sound": ExtResource("3_vovef"),

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgqp0wqhxdxm6"
-path="res://.godot/imported/volver_settings.png-86a061ed15a5f96592ac2e99966c0ab4.ctex"
+path="res://.godot/imported/volver_settings.png-7b729b6aa637ad1965385f649c818ce4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/images/Buttons/volver_settings.png"
-dest_files=["res://.godot/imported/volver_settings.png-86a061ed15a5f96592ac2e99966c0ab4.ctex"]
+source_file="res://menus/images/buttons/volver_settings.png"
+dest_files=["res://.godot/imported/volver_settings.png-7b729b6aa637ad1965385f649c818ce4.ctex"]
 
 [params]
 

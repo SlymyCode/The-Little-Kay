@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://effects/pixel_burst.tscn" id="1_burst"]
+[ext_resource type="Texture2D" path="res://entities/player/sprites/heal_heart.png" id="2_heart"]
+
+[sub_resource type="Gradient" id="Gradient_hearts"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.33333333, 0.66666667)
+colors = PackedColorArray(0.50196078, 0.11764706, 0.11764706, 1, 0.50196078, 0.11764706, 0.11764706, 1, 0.50196078, 0.11764706, 0.11764706, 0)
+
+[node name="HealHearts" instance=ExtResource("1_burst")]
+amount = 6
+lifetime = 0.8
+texture = ExtResource("2_heart")
+spread = 40.0
+gravity = Vector2(0, -25)
+initial_velocity_min = 25.0
+initial_velocity_max = 45.0
+damping_min = 20.0
+damping_max = 20.0
+scale_amount_max = 1.0
+color_ramp = SubResource("Gradient_hearts")

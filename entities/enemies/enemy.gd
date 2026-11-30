@@ -2,18 +2,45 @@ class_name Enemy
 extends CharacterBody2D
 
 @export var max_health: int = 3
+## El área con la que lastima al player y recibe los proyectiles devueltos.
+@export var hit_box: Area2D
 ## Lo que tarda en deshacerse cuando muere.
 @export_range(0.1, 3.0, 0.05, "suffix:s") var death_time: float = 0.55
 
+@export_group("Contact")
+## Daño y empuje que le hace al player cuando lo toca.
+@export var collision_damage: int = 1
+@export var knockback_strength: float = 100.0
+
 var health: int
 var dead: bool = false
-var hit_box: Area2D
+var player_colliding: Player
 
 func _ready() -> void:
 	health = max_health
-	for child in get_children():
-		if child is Area2D and child.name.to_lower() == "hitbox":
-			hit_box = child
+	if hit_box == null:
+		push_error("%s no tiene asignado el hit_box" % name)
+		return
+	hit_box.area_entered.connect(_on_hit_box_area_entered)
+	hit_box.area_exited.connect(_on_hit_box_area_exited)
+
+# mientras lo sigue tocando lo vuelve a lastimar cuando se le terminan los i-frames
+func _physics_process(_delta: float) -> void:
+	if player_colliding:
+		_hurt_player(player_colliding)
+
+func _hurt_player(player: Player) -> void:
+	player.apply_knockback(global_position.direction_to(player.global_position), knockback_strength, Player.KNOCKBACK_TIME)
+	player.receive_damage(collision_damage)
+
+func _on_hit_box_area_entered(area: Area2D) -> void:
+	if area.is_in_group("player_hurtbox"):
+		player_colliding = area.get_parent()
+		_hurt_player(player_colliding)
+
+func _on_hit_box_area_exited(area: Area2D) -> void:
+	if area.is_in_group("player_hurtbox"):
+		player_colliding = null
 
 func hit_center() -> Vector2:
 	if hit_box:
@@ -24,18 +51,21 @@ func hit_center() -> Vector2:
 	return global_position
 
 func take_damage(amount: int) -> void:
-	AudioManager.play_fx("damage_sound", -8, 1, true)
 	if dead:
 		return
+	AudioManager.play_fx("damage_sound", -8, 1, true)
 	health -= amount
 	modulate = Color(10, 10, 10)
 	create_tween().tween_property(self, "modulate", Color.WHITE, 0.12)
 	if health <= 0:
-		dead = true
 		Events.enemy_killed.emit()
 		die()
 
+## Se puede llamar más de una vez (por ej. la vela puede chocar y recibir un golpe a la vez): solo muere una.
 func die() -> void:
+	if dead:
+		return
+	dead = true
 	set_physics_process(false)
 	set_deferred("collision_layer", 0) # el player no le puede volver a pegar mientras se deshace
 	for child in get_children():

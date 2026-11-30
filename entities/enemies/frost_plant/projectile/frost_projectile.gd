@@ -20,7 +20,7 @@ var puddle_left := 0.0
 func _ready() -> void:
 	super()
 	tree_exited.connect(puddle_particles.queue_free)
-	Events.pixel_perfect_requested.emit(puddle_particles, "pixel_perfect_front")
+	Events.pixel_perfect_requested.emit(puddle_particles, PixelPerfectLayer.FRONT)
 
 func _physics_process(delta: float) -> void:
 	if not on_floor:
