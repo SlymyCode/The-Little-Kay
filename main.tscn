@@ -4,17 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://bykqqyanps31s" path="res://entities/player/player_kay.tscn" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://2s4na0x0tqke" path="res://levels/level_controller.gd" id="2_efxa6"]
 [ext_resource type="PackedScene" uid="uid://tgq2f32huuqg" path="res://levels/level_1.tscn" id="3_dg77c"]
+[ext_resource type="PackedScene" uid="uid://8havx7w6hroe" path="res://levels/level_22.tscn" id="3_vivmo"]
+[ext_resource type="PackedScene" uid="uid://bgpfjv8v8o25b" path="res://levels/level_21.tscn" id="3_w48qg"]
+[ext_resource type="PackedScene" uid="uid://b2gea3yglcvdi" path="res://levels/level_20.tscn" id="3_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://cu0aqoyn4pcjs" path="res://levels/level_2.tscn" id="4_272bh"]
 [ext_resource type="Script" uid="uid://u7og3chrlw7s" path="res://entities/player/player_camera.gd" id="4_kek77"]
 [ext_resource type="PackedScene" uid="uid://cctxmlb8culrj" path="res://levels/level_3.tscn" id="6_dg77c"]
-[ext_resource type="PackedScene" uid="uid://b2gea3yglcvdi" path="res://levels/level_20.tscn" id="3_ycdy4"]
-[ext_resource type="PackedScene" uid="uid://bgpfjv8v8o25b" path="res://levels/level_21.tscn" id="3_w48qg"]
 [ext_resource type="Script" uid="uid://beahke065ujik" path="res://effects/pixel_perfect_layer.gd" id="7_5vw27"]
 [ext_resource type="Shader" uid="uid://pmk64oy02q7g" path="res://effects/fade.gdshader" id="8_kek77"]
 [ext_resource type="Texture2D" uid="uid://bf5cr6f5x861g" path="res://effects/game_palette.png" id="9_4c57u"]
 [ext_resource type="PackedScene" uid="uid://m5mid8v2musp" path="res://menus/pause_menu/pause_menu.tscn" id="11_efxa6"]
-[ext_resource type="Resource" path="res://cutscenes/intro.tres" id="30_intro"]
-[ext_resource type="Resource" path="res://cutscenes/ending.tres" id="31_ending"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ede4x"]
 blend_mode = 4
@@ -35,11 +34,9 @@ shader_parameter/palette = ExtResource("9_4c57u")
 
 [node name="LevelController" type="Node" parent="." unique_id=885103477 node_paths=PackedStringArray("player", "fading_rect")]
 script = ExtResource("2_efxa6")
-levels = Array[PackedScene]([ExtResource("3_dg77c"), ExtResource("4_272bh"), ExtResource("6_dg77c"), ExtResource("3_ycdy4"), ExtResource("3_w48qg")])
+levels = Array[PackedScene]([ExtResource("3_dg77c"), ExtResource("4_272bh"), ExtResource("6_dg77c"), ExtResource("3_ycdy4"), ExtResource("3_w48qg"), ExtResource("3_vivmo")])
 player = NodePath("../PlayerKay")
 fading_rect = NodePath("../FadingLayer/FadingRect")
-intro_cutscene = ExtResource("30_intro")
-ending_cutscene = ExtResource("31_ending")
 
 [node name="PlayerKay" parent="." unique_id=789730671 instance=ExtResource("2_1bvp3")]
 position = Vector2(45, 160)

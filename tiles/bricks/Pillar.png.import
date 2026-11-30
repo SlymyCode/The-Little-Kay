@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpk40tmnw2jue"
-path="res://.godot/imported/Pillar.png-d75ebaccafbf2c3eff3a4d77af51666d.ctex"
+path="res://.godot/imported/Pillar.png-b1cea11065ebe380b8fd2551a2ccb970.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tiles/bricks/Pillar.png"
-dest_files=["res://.godot/imported/Pillar.png-d75ebaccafbf2c3eff3a4d77af51666d.ctex"]
+source_file="res://tiles/Bricks/Pillar.png"
+dest_files=["res://.godot/imported/Pillar.png-b1cea11065ebe380b8fd2551a2ccb970.ctex"]
 
 [params]
 

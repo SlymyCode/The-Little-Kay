@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btm6a7m7hn06b"
-path="res://.godot/imported/SpriteSheetPlant.png-78d095aa7cf0862d3168dd2022ccfcc8.ctex"
+path="res://.godot/imported/SpriteSheetPlant.png-2c66c0b9138b91ce057d08964fa24589.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemies/plant/sprites/SpriteSheetPlant.png"
-dest_files=["res://.godot/imported/SpriteSheetPlant.png-78d095aa7cf0862d3168dd2022ccfcc8.ctex"]
+source_file="res://entities/enemies/Plant/sprites/SpriteSheetPlant.png"
+dest_files=["res://.godot/imported/SpriteSheetPlant.png-2c66c0b9138b91ce057d08964fa24589.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ch5txnw1yi5kx"
-path="res://.godot/imported/btnContinuarLargo.png-3fc2c71ea2667f74e010367860d745c7.ctex"
+path="res://.godot/imported/btnContinuarLargo.png-c0869b2a764841545ba4d8170c84d2ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/images/buttons/btnContinuarLargo.png"
-dest_files=["res://.godot/imported/btnContinuarLargo.png-3fc2c71ea2667f74e010367860d745c7.ctex"]
+source_file="res://menus/images/Buttons/btnContinuarLargo.png"
+dest_files=["res://.godot/imported/btnContinuarLargo.png-c0869b2a764841545ba4d8170c84d2ab.ctex"]
 
 [params]
 

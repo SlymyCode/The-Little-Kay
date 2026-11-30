@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5avuxuv3svg2"
-path="res://.godot/imported/btnQuitPresionado.png-ff78b39170b420b37c0b27bf3d053dfa.ctex"
+path="res://.godot/imported/btnQuitPresionado.png-0e41766ff28102cb208a55c8657e6030.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/images/buttons/btnQuitPresionado.png"
-dest_files=["res://.godot/imported/btnQuitPresionado.png-ff78b39170b420b37c0b27bf3d053dfa.ctex"]
+source_file="res://menus/images/Buttons/btnQuitPresionado.png"
+dest_files=["res://.godot/imported/btnQuitPresionado.png-0e41766ff28102cb208a55c8657e6030.ctex"]
 
 [params]
 
