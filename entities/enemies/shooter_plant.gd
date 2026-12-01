@@ -9,6 +9,8 @@ extends Enemy
 @export_range(0, 10, 0.05, "or_greater", "suffix:s") var reload_time: float = 1.5
 
 @export var projectile: PackedScene
+## Sonido al disparar: el nombre de uno de la lista del AudioManager.
+@export var shoot_sound: String = "enemy_shoot_sound"
 @export var animator: AnimationPlayer
 @export var sprite: Sprite2D
 
@@ -35,6 +37,10 @@ func _physics_process(delta: float) -> void:
 ## La llama la animación de ataque.
 func shoot() -> void:
 	pass
+
+
+func _play_shoot_sound() -> void:
+	AudioManager.play_fx_at(shoot_sound, global_position, -6, true)
 
 
 ## Crea una semilla en `at`, hija del nivel (así desaparece cuando el nivel se recarga).

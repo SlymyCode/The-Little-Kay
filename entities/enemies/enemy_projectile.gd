@@ -109,5 +109,5 @@ func _on_damage_area_area_entered(area: Area2D) -> void:
 		hit_player(area.get_parent())
 	elif area.is_in_group("player_invulnerable_zone"): # la parte de arriba de la cabeza lo frena
 		var player: Player = area.get_parent()
-		player.apply_flash_fx("top")
+		player.flash_top()
 		kill_projectile()

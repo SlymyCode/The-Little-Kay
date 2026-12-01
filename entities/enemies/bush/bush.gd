@@ -5,5 +5,6 @@ extends ShooterPlant
 
 
 func shoot() -> void:
+	_play_shoot_sound()
 	var shot: BushProjectile = _spawn_projectile(%SpawnPoint.global_position)
 	shot.direction = Vector2(-scale.x, 0)

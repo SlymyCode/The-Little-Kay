@@ -96,6 +96,15 @@ func _physics_process(delta: float) -> void:
 	if direction and can_turn:
 		player_sprites.flip_h = direction < 0
 
+	_update_ground(delta)
+	_check_actions()
+	state_machine.physics_update(delta)
+
+	move_and_slide()
+	reset_scale(delta)
+
+# en el piso recupera los saltos; en el aire cae y se va gastando el coyote time
+func _update_ground(delta: float) -> void:
 	if is_on_floor():
 		time_on_ground += delta
 		jumps_performed = 0
@@ -107,29 +116,26 @@ func _physics_process(delta: float) -> void:
 			jumps_performed = 1 # se cayó de un borde: cuando se termina el coyote time pierde el salto del piso
 		velocity += get_gravity() * delta
 
+# muerte, puerta, ataque y parry (el salto lo maneja cada estado)
+func _check_actions() -> void:
 	if current_hp <= 0:
 		state_machine.change_state("Dead")
 	elif not is_busy():
 		if is_on_floor() and can_use_exit() and Input.is_action_just_pressed("move_up"):
-			current_exit.use(self) # va antes del salto porque la W también salta
+			current_exit.use(self)
 		elif Input.is_action_just_pressed("attack"):
 			state_machine.change_state("Attack")
 		elif Input.is_action_just_pressed("parryaction"):
 			state_machine.change_state("Parry")
 
-	state_machine.physics_update(delta)
-
-	move_and_slide()
-	reset_scale(delta)
-
 # Movimiento
 
 func move() -> void:
-	velocity.x = lerp(velocity.x, direction * max_speed * effects.speed_multiplier * effects.slow_multiplier, lerp_weight)
+	velocity.x = lerp(velocity.x, direction * max_speed * effects.speed.multiplier * effects.slow.multiplier, lerp_weight)
 
 func jump() -> void:
-	velocity.y = jump_velocity * effects.jump_multiplier
-	player_sprites.scale = Vector2(0.6, 1.4) if effects.jump_multiplier > 1.0 else Vector2(0.7, 1.3) # más estirado con la poción
+	velocity.y = jump_velocity * effects.jump.multiplier
+	player_sprites.scale = Vector2(0.6, 1.4) if effects.jump.multiplier > 1.0 else Vector2(0.7, 1.3) # más estirado con la poción
 	jumps_performed += 1
 	AudioManager.play_fx("jump_sound", -12, 1, true)
 	player_jump_particles.restart()
@@ -220,7 +226,7 @@ func fall_into_void() -> void:
 func hazard_hit(damage: int) -> void:
 	if is_dying():
 		return
-	if effects.invincibility_potion_timer <= 0.0: # con la poción no hay daño, pero igual vuelve al checkpoint
+	if not effects.invincibility.is_active(): # con la poción no hay daño, pero igual vuelve al checkpoint
 		_lose_hp(damage)
 	if current_hp > 0:
 		state_machine.change_state("Hazard")
@@ -248,11 +254,11 @@ func _lose_hp(damage: int) -> void:
 	current_hp -= damage
 	Events.health_updated.emit(current_hp)
 	Events.camera_shake_requested.emit(hit_shake_strength, hit_shake_duration)
-	apply_flash_fx("full")
+	flash_hit()
 
 # Invulnerable al daño y al empuje: después de un golpe, con la poción o mientras muere / entra a la puerta.
 func is_invulnerable() -> bool:
-	return invincibility_timer > 0.0 or effects.invincibility_potion_timer > 0.0 or is_dying()
+	return invincibility_timer > 0.0 or effects.invincibility.is_active() or is_dying()
 
 func apply_knockback(knockback_direction: Vector2, force: float, knockback_duration: float):
 	if not is_invulnerable():
@@ -262,23 +268,24 @@ func apply_knockback(knockback_direction: Vector2, force: float, knockback_durat
 
 # Efectos
 
-func apply_flash_fx(flash_type: String):
-	match flash_type:
-		"full":
-			flash_id += 1
-			var current_flash = flash_id
-			flash_animator.seek(0.5, true)
-			AudioManager.play_fx("hit_body_sound", -3, 1, true)
-			for i in 7:
-				flash_animator.play("hit_flash_full_body", -1, 5)
-				await flash_animator.animation_finished
-				if current_flash != flash_id:
-					return
-		"top":
-			if flash_animator.is_playing():
-				return
-			AudioManager.play_fx("hit_top_sound", 0, 1, true)
-			flash_animator.play("hit_flash_top", -1, 4)
+# Kay parpadea entera al recibir un golpe. Si llega otro golpe, este parpadeo se corta y arranca el nuevo.
+func flash_hit() -> void:
+	flash_id += 1
+	var current_flash = flash_id
+	flash_animator.seek(0.5, true)
+	AudioManager.play_fx("hit_body_sound", -3, 1, true)
+	for i in 7:
+		flash_animator.play("hit_flash_full_body", -1, 5)
+		await flash_animator.animation_finished
+		if current_flash != flash_id:
+			return
+
+# Destello en la cabeza: algo chocó contra la parte de arriba (que no recibe daño) o hizo parry.
+func flash_top() -> void:
+	if flash_animator.is_playing():
+		return
+	AudioManager.play_fx("hit_top_sound", 0, 1, true)
+	flash_animator.play("hit_flash_top", -1, 4)
 
 func play_fx(audio: String, volume: float, pitch: float, random_pitch: bool):
 	AudioManager.play_fx(audio, volume, pitch, random_pitch)

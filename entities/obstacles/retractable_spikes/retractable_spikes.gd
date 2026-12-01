@@ -48,6 +48,11 @@ const HURT_FROM := 0.5 # el pincho recién lastima cuando salió esto
 ## Solo en TRIGGERED: pisar cualquier base activa toda la fila. Apagado: cada uno por su cuenta.
 @export var array_trigger_all := false
 
+@export_group("Sounds")
+## Nombres de sonidos de la lista del AudioManager.
+@export var extend_sound: String = "spikes_up_sound"
+@export var retract_sound: String = "spikes_down_sound"
+
 var extension := 0.0: # 0 = escondido, 1 = todo afuera
 	set = _set_extension
 var index := 0 # lugar en la fila (0 = el nodo original)
@@ -153,8 +158,10 @@ func _start_cycle(delay: float) -> void:
 	tween.finished.connect(func() -> void: _busy = false)
 
 func _add_pop(tween: Tween) -> void:
+	tween.tween_callback(AudioManager.play_fx_at.bind(extend_sound, global_position, -8.0, true))
 	tween.tween_property(self, "extension", 1.0, extend_duration)
 	tween.tween_interval(extended_time)
+	tween.tween_callback(AudioManager.play_fx_at.bind(retract_sound, global_position, -10.0, true))
 	tween.tween_property(self, "extension", 0.0, retract_duration)
 
 func _shake_base(time: float) -> void:

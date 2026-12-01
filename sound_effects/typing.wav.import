@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://quj8jac0ggdv"
-path="res://.godot/imported/typing_placeholder.wav-1d03ca67f537e48cbb79c518d9c67579.sample"
+path="res://.godot/imported/typing.wav-468d94b9f199e81a961f6dc5db0a0680.sample"
 
 [deps]
 
-source_file="res://sound_effects/typing_placeholder.wav"
-dest_files=["res://.godot/imported/typing_placeholder.wav-1d03ca67f537e48cbb79c518d9c67579.sample"]
+source_file="res://sound_effects/typing.wav"
+dest_files=["res://.godot/imported/typing.wav-468d94b9f199e81a961f6dc5db0a0680.sample"]
 
 [params]
 

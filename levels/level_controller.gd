@@ -12,18 +12,14 @@ signal level_loaded(index: int)
 @export var fade_duration: float = 1
 @export var hazard_fade_duration: float = 0.2
 @export var fading_rect: ColorRect
+## El "01/05" que aparece en la pantalla negra entre niveles.
+@export var level_counter: LevelCounter
 
 @export_group("Cutscenes")
 ## Sale al empezar una partida nueva desde el menú (no al cargar, ni corriendo main.tscn desde el editor).
 @export var intro_cutscene: Cutscene
 ## Sale cuando se termina el último nivel (al rescatar a la princesa). Después vuelve al menú principal.
 @export var ending_cutscene: Cutscene
-
-@export_group("Level counter")
-@export var counter_enabled: bool = true
-@export var counter_first_number: int = 1
-@export var counter_on_restart: bool = false
-@export var level_counter: LevelCounter
 
 var current_index: int
 var current_level: Node
@@ -34,7 +30,7 @@ func _ready() -> void:
 	var camera := _camera()
 	_default_limits = Rect2i(camera.limit_left, camera.limit_top,
 		camera.limit_right - camera.limit_left, camera.limit_bottom - camera.limit_top)
-	_setup_counter()
+	level_counter.total = levels.size()
 	Events.level_completed.connect(next_level)
 	Events.princess_rescued.connect(_finish_game)
 	Events.player_died.connect(restart_level.bind(true))
@@ -140,7 +136,7 @@ func change_level(index: int, from_checkpoint: bool = false, after_intro: bool =
 	AudioManager.speed_up_music()
 	AudioManager.play_level_music()
 	await _fade_from_black(fade_duration).finished
-	if level_counter != null and this_level == current_level:
+	if this_level == current_level:
 		level_counter.hide_counter()
 	player.can_move = true
 
@@ -170,24 +166,15 @@ func _apply_camera_limits() -> void:
 	camera.limit_right = _default_limits.end.x
 	camera.limit_bottom = _default_limits.end.y
 
-func _setup_counter() -> void:
-	if not counter_enabled or fading_rect == null:
-		return
-	if level_counter == null:
-		level_counter = preload("res://levels/level_counter.tscn").instantiate()
-		fading_rect.add_child(level_counter)
-
+# Devuelve cuánto dura la animación del contador (0 si no gira).
 func _show_level_counter(first_level: bool, previous_index: int, index: int, after_intro: bool) -> float:
-	if not counter_enabled or level_counter == null:
-		return 0.0
-	level_counter.total = levels.size()
-	var number: int = index + counter_first_number
+	var number: int = index + 1
 	if after_intro:
-		return level_counter.play(number - 1, number) # 00 -> 01
-	if first_level or (index == previous_index and not counter_on_restart):
+		return level_counter.play(0, number) # 00 -> 01
+	if first_level or index == previous_index: # al cargar o al reaparecer en el mismo nivel no gira
 		level_counter.set_value(number)
 		return 0.0
-	return level_counter.play(previous_index + counter_first_number, number)
+	return level_counter.play(previous_index + 1, number)
 
 func save_game_data(save_dict: Dictionary) -> void:
 	save_dict["game"] = {
@@ -208,23 +195,24 @@ func save_game_data(save_dict: Dictionary) -> void:
 		save_dict["player"]["respawn_y"] = player.last_respawn_pos.y
 
 func load_game_data(save_dict: Dictionary) -> void:
-	var index: int = int(save_dict.get("game", {}).get("level_index", start_level))
-	if index < 0 or index >= levels.size():
-		index = start_level
-	game_completed = bool(save_dict.get("game", {}).get("completed", false))
+	var game: Dictionary = save_dict.get("game", {})
+	var data: Dictionary = save_dict.get("player", {})
+
+	game_completed = bool(game.get("completed", false))
+	var index: int = int(game.get("level_index", start_level))
 	if game_completed:
 		index = levels.size() - 1
+	elif index < 0 or index >= levels.size():
+		index = start_level
 
-	var data: Dictionary = save_dict.get("player", {})
+	HeartPotion.collected.clear()
+	for id in game.get("collected_hearts", []):
+		HeartPotion.collected[str(id)] = true
 
 	var saved_max_hp: int = clampi(int(data.get("max_hp", player.max_hp)), player.max_hp, player.max_hp_limit)
 	if saved_max_hp != player.max_hp:
 		player.max_hp = saved_max_hp
 		Events.max_health_updated.emit(player.max_hp)
-
-	HeartPotion.collected.clear()
-	for id in save_dict.get("game", {}).get("collected_hearts", []):
-		HeartPotion.collected[str(id)] = true
 
 	player.current_hp = clampi(int(data.get("hp", player.max_hp)), 1, player.max_hp)
 	player.energy = clampi(int(data.get("energy", 0)), 0, player.max_energy)

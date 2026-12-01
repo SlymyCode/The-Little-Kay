@@ -20,6 +20,7 @@ func shoot() -> void:
 	var aim := target.global_position + AIM_OFFSET
 	if signf(aim.x - global_position.x) != pivot.scale.x: # el player se pasó al otro lado mientras se abría
 		aim.x = 2.0 * global_position.x - aim.x # tira para donde mira, a la misma distancia pero espejado
+	_play_shoot_sound()
 	_spawn_shell(aim)
 
 

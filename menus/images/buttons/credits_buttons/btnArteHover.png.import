@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn3umnwtc1qkq"
-path="res://.godot/imported/btnArteHover.png-d47e1f2c8b126d12cc986250b0686653.ctex"
+path="res://.godot/imported/btnArteHover.png-e6ee5c6ea8bc437b7f319e179c2d61de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/images/Buttons/credits_buttons/btnArteHover.png"
-dest_files=["res://.godot/imported/btnArteHover.png-d47e1f2c8b126d12cc986250b0686653.ctex"]
+source_file="res://menus/images/buttons/credits_buttons/btnArteHover.png"
+dest_files=["res://.godot/imported/btnArteHover.png-e6ee5c6ea8bc437b7f319e179c2d61de.ctex"]
 
 [params]
 

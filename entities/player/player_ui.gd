@@ -17,7 +17,6 @@ var bar_cap_start_x: float # donde va la tapa cuando hay un solo corazón
 
 func _ready() -> void:
 	bar_cap_start_x = bar_cap.position.x
-	add_child(PotionIndicators.new()) # íconos de las pociones activas
 	Events.max_health_updated.connect(on_max_hp_updated)
 	Events.energy_updated.connect(on_energy_updated)
 	Events.health_updated.connect(on_hp_updated)

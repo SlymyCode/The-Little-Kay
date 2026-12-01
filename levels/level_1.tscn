@@ -17,8 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://bb604anvp6auh" path="res://entities/interactables/potions/heart_potion/heart_potion.tscn" id="15_lrvbd"]
 [ext_resource type="PackedScene" path="res://entities/obstacles/static_spikes/static_spikes.tscn" id="15_vjtdm"]
 [ext_resource type="Script" uid="uid://b0ikw216j68jx" path="res://levels/camera_limits.gd" id="camlim_1"]
-[ext_resource type="TileSet" uid="uid://b11m7mia645ir" path="res://tiles/back_tileset.tres" id="tiles_back"]
-[ext_resource type="TileSet" uid="uid://b16h2sp1kdwdb" path="res://tiles/front_tileset.tres" id="tiles_front"]
+[ext_resource type="TileSet" path="res://tiles/back_tileset.tres" id="tiles_back"]
+[ext_resource type="TileSet" path="res://tiles/front_tileset.tres" id="tiles_front"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8w0r3"]
 radius = 26.019224

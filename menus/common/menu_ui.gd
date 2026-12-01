@@ -49,9 +49,9 @@ static func handle_focus(control: Control, event: InputEvent) -> void:
 
 static func _on_focus_entered(control: Control) -> void:
 	last_focused = control
-	# si agarró el foco por un click, el sonido del mouse ya sonó
-	var mouse_over := control.get_global_rect().has_point(control.get_global_mouse_position())
-	if _is_active(control) and not mouse_over and not _silent:
+	# si agarró el foco con un click, el sonido de hover del mouse ya sonó
+	var clicked := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	if _is_active(control) and not clicked and not _silent:
 		play_hover_sound()
 
 

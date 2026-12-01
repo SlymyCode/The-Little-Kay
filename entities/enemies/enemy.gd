@@ -1,11 +1,15 @@
 class_name Enemy
 extends CharacterBody2D
 
+const HIT_SPARKS := preload("res://effects/hit_sparks.tscn")
+
 @export var max_health: int = 3
 ## El área con la que lastima al player y recibe los proyectiles devueltos.
 @export var hit_box: Area2D
 ## Lo que tarda en deshacerse cuando muere.
 @export_range(0.1, 3.0, 0.05, "suffix:s") var death_time: float = 0.55
+## Sonido al morir: el nombre de uno de la lista del AudioManager.
+@export var death_sound: String = "enemy_death_sound"
 
 @export_group("Contact")
 ## Daño y empuje que le hace al player cuando lo toca.
@@ -53,7 +57,8 @@ func hit_center() -> Vector2:
 func take_damage(amount: int) -> void:
 	if dead:
 		return
-	AudioManager.play_fx("damage_sound", -8, 1, true)
+	AudioManager.play_fx_at("damage_sound", global_position, -8, true)
+	PixelBurst.spawn(HIT_SPARKS, self, hit_center())
 	health -= amount
 	modulate = Color(10, 10, 10)
 	create_tween().tween_property(self, "modulate", Color.WHITE, 0.12)
@@ -66,6 +71,7 @@ func die() -> void:
 	if dead:
 		return
 	dead = true
+	AudioManager.play_fx_at(death_sound, global_position, -4, true)
 	set_physics_process(false)
 	set_deferred("collision_layer", 0) # el player no le puede volver a pegar mientras se deshace
 	for child in get_children():

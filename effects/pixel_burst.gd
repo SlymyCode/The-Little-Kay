@@ -4,6 +4,14 @@ extends CPUParticles2D
 ## o en la escena que lo use.
 
 
+## Crea las partículas de `scene` en `at` y las larga. `parent` es cualquier nodo de la escena, solo para agregarlas.
+static func spawn(scene: PackedScene, parent: Node, at: Vector2) -> void:
+	var particles: PixelBurst = scene.instantiate()
+	parent.add_child(particles)
+	particles.global_position = at
+	particles.burst()
+
+
 ## Las larga desde donde están y se borran solas cuando terminan.
 func burst() -> void:
 	global_position = global_position.round() # en un pixel entero, para que no se vean borrosas

@@ -76,4 +76,4 @@ func _on_damage_area_area_entered(area: Area2D) -> void:
 		super(area)
 
 func _on_player_hurt(player: Player) -> void:
-	player.effects.apply_slow(slow_multiplier, slow_time)
+	player.effects.slow.start(slow_time, slow_multiplier)

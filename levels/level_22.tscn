@@ -96,7 +96,7 @@ tile_set = ExtResource("5_lki4c")
 position = Vector2(50, 161)
 
 [node name="Exit" type="Area2D" parent="." unique_id=342955009]
-position = Vector2(97, 499)
+position = Vector2(96, 503)
 script = ExtResource("6_rg2b2")
 metadata/_edit_group_ = true
 

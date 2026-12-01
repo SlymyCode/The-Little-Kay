@@ -1,5 +1,7 @@
 extends State
 
+const SPARKS := preload("res://entities/player/parry_sparks.tscn")
+
 @export var perfect_window: float = 0.15
 @export var block_window: float = 0.3
 @export var animation_speed: float = 1.0
@@ -11,6 +13,7 @@ func enter() -> void:
 	player.can_turn = false
 	player.parry_area.scale.x = -1.0 if player.player_sprites.flip_h else 1.0 # da vuelta el área para donde mira Kay
 	player.player_animator.play("parry", -1, animation_speed)
+	AudioManager.play_fx("parry_swing_sound", -18, 1, true)
 
 func exit() -> void:
 	player.can_turn = true
@@ -34,4 +37,6 @@ func parry(projectile: EnemyProjectile) -> void:
 	player.add_energy(player.parry_energy)
 	if perfect:
 		player.hit_stop(0.07)
-	player.apply_flash_fx("top")
+	player.flash_top()
+	AudioManager.play_fx("parry_sound", -16, 1.2 if perfect else 1.0) # el perfecto suena más agudo
+	PixelBurst.spawn(SPARKS, player, player.parry_area.get_node("ParryCollision").global_position)

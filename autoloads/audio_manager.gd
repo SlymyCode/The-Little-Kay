@@ -17,6 +17,8 @@ extends Node
 @export_range(0.0, 5.0, 0.1, "suffix:s") var revive_speed_up_time: float = 0.6
 
 const LEVEL_MUSIC := "level_music"
+const FX_DISTANCE := 300.0 # play_fx_at: a más de esto de la cámara (casi una pantalla) ya no se escucha
+const FX_MIN_GAP := 0.06 # play_fx_at: el mismo sonido no se repite antes de esto (varios pinchos de una fila a la vez)
 
 var current_music: String = ""
 
@@ -26,6 +28,7 @@ var _fade: Tween
 var _pitch_tween: Tween
 var _music_pitch := 1.0
 
+var _last_fx_time: Dictionary[String, float] = {} # play_fx_at: cuándo sonó cada sonido por última vez
 var _level_queue: Array[String] = []
 var _last_level_song := ""
 
@@ -55,6 +58,32 @@ func play_fx(audio: String, volume: float = 0.0, pitch: float = 1.0, random_pitc
 		player.pitch_scale = pitch * randf_range(0.8, 1.4)
 		player.volume_db += randf_range(-1, 1)
 	add_child(player)
+	player.play()
+	player.finished.connect(player.queue_free)
+
+## Igual que play_fx, pero suena en un punto del nivel: se escucha más bajo cuanto más lejos esté
+## de la cámara y del lado en que está. Para enemigos, trampas y todo lo que no sea Kay ni los menús.
+## Si el mismo sonido se pide varias veces casi a la vez, suena una sola.
+func play_fx_at(audio: String, at: Vector2, volume: float = 0.0, random_pitch: bool = false) -> void:
+	var stream: AudioStream = sfx_list.get(audio)
+	if stream == null:
+		push_warning("AudioManager: there is no sound called '%s'" % audio)
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - _last_fx_time.get(audio, -1.0) < FX_MIN_GAP:
+		return
+	_last_fx_time[audio] = now
+
+	var player := AudioStreamPlayer2D.new()
+	player.stream = stream
+	player.bus = sfx_bus
+	player.volume_db = volume
+	player.max_distance = FX_DISTANCE
+	if random_pitch: # igual que en play_fx
+		player.pitch_scale = randf_range(0.8, 1.4)
+		player.volume_db += randf_range(-1, 1)
+	add_child(player)
+	player.global_position = at
 	player.play()
 	player.finished.connect(player.queue_free)
 

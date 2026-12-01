@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="Cutscene" format=3]
+[gd_resource type="Resource" script_class="Cutscene" format=3 uid="uid://cl6ahn36h84bd"]
 
-[ext_resource type="Script" path="res://cutscenes/cutscene.gd" id="1_cutscene"]
-[ext_resource type="Script" path="res://cutscenes/cutscene_page.gd" id="2_page"]
-[ext_resource type="Script" path="res://cutscenes/cutscene_text.gd" id="3_text"]
-[ext_resource type="Texture2D" path="res://cutscenes/images/castle.png" id="4_castle"]
+[ext_resource type="Script" uid="uid://cekgrpo8aqcra" path="res://cutscenes/cutscene.gd" id="1_cutscene"]
+[ext_resource type="Script" uid="uid://b0b7tgx2grpkd" path="res://cutscenes/cutscene_page.gd" id="2_page"]
+[ext_resource type="Script" uid="uid://yvmbv4ewpl3b" path="res://cutscenes/cutscene_text.gd" id="3_text"]
+[ext_resource type="Texture2D" uid="uid://c5ym44l3q4kaq" path="res://cutscenes/images/castle.png" id="4_castle"]
 
 [sub_resource type="Resource" id="Resource_text"]
 script = ExtResource("3_text")

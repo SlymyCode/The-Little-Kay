@@ -4,15 +4,17 @@ extends Sprite2D
 const SILHOUETTE := preload("res://effects/silhouette.gdshader")
 const ALPHA_STEPS: Array[float] = [0.6, 0.38, 0.18]
 
-static var _material: ShaderMaterial
+static var _materials: Dictionary[Color, ShaderMaterial] = {} # uno por color, compartido por todas las copias
 
 var lifetime: float = 0.21
 var _age: float = 0.0
 
-static func spawn(source: Sprite2D, host: Node, life: float = 0.21) -> AfterImage:
-	if _material == null:
-		_material = ShaderMaterial.new()
-		_material.shader = SILHOUETTE
+static func spawn(source: Sprite2D, host: Node, color: Color, life: float = 0.21) -> AfterImage:
+	if not _materials.has(color):
+		var material := ShaderMaterial.new()
+		material.shader = SILHOUETTE
+		material.set_shader_parameter("silhouette_color", Vector3(color.r, color.g, color.b))
+		_materials[color] = material
 
 	var ghost := AfterImage.new()
 	ghost.texture = source.texture
@@ -23,7 +25,7 @@ static func spawn(source: Sprite2D, host: Node, life: float = 0.21) -> AfterImag
 	ghost.centered = source.centered
 	ghost.offset = source.offset
 	ghost.scale = source.global_scale
-	ghost.material = _material
+	ghost.material = _materials[color]
 	ghost.z_index = 1
 	ghost.lifetime = life
 	ghost.modulate.a = ALPHA_STEPS[0]

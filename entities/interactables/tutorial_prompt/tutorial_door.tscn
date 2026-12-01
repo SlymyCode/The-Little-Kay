@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/interactables/tutorial_prompt/tutorial_prompt.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://entities/interactables/tutorial_prompt/sprites/keyboard.png" id="2_keyboard"]
+[ext_resource type="Texture2D" path="res://entities/interactables/tutorial_prompt/sprites/controller.png" id="3_controller"]
+[ext_resource type="Texture2D" path="res://entities/interactables/tutorial_prompt/sprites/sticks.png" id="4_sticks"]
+
+[sub_resource type="Animation" id="Animation_loop"]
+resource_name = "loop"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icons/Wasd/W:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [354, 352]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icons/Arrows/Up:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [206, 204]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icons/Pad/Stick:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [32, 18]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_prompt"]
+_data = {
+&"loop": SubResource("Animation_loop")
+}
+
+[node name="TutorialDoor" instance=ExtResource("1_base")]
+
+[node name="Label" parent="Icons" index="0"]
+text = "Entrar"
+
+[node name="W" type="Sprite2D" parent="Icons/Wasd"]
+position = Vector2(-8, 0)
+texture = ExtResource("2_keyboard")
+centered = false
+hframes = 16
+vframes = 26
+frame = 354
+
+[node name="Up" type="Sprite2D" parent="Icons/Arrows"]
+position = Vector2(-8, 0)
+texture = ExtResource("2_keyboard")
+centered = false
+hframes = 16
+vframes = 26
+frame = 206
+
+[node name="Stick" type="Sprite2D" parent="Icons/Pad"]
+position = Vector2(-8, 0)
+texture = ExtResource("4_sticks")
+centered = false
+hframes = 6
+vframes = 12
+frame = 32
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_prompt")
+autoplay = &"loop"

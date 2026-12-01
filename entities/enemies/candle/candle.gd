@@ -12,15 +12,14 @@ var transitioning: bool = false
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if attack and awake:
-		velocity += get_gravity() * delta / 2
-
-	if not attack and not transitioning:
-		var should_awake = player != null
+	if not transitioning:
+		var should_awake := player != null or attack # una vez que se tira ya no se vuelve a dormir
 		if should_awake != awake:
-			_transition(should_awake)
+			_transition(should_awake) # si se tira estando dormida, primero se despierta y recién después cae
 		else:
 			candle_anim.play("awake" if awake else "asleep")
+			if attack:
+				velocity += get_gravity() * delta / 2
 
 	move_and_slide()
 

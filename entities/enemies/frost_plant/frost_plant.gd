@@ -35,6 +35,7 @@ func _physics_process(delta: float) -> void:
 		super(delta)
 
 func shoot() -> void: # la llama la animación de ataque
+	_play_shoot_sound()
 	_spawn_seed(-1.0)
 	_spawn_seed(1.0)
 
