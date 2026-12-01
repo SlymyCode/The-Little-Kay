@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://blvetskitfdka"
-path="res://.godot/imported/btnProgramacionHover.png-0dd6ef8b13e433cb7594bc212cec3ed7.ctex"
+path="res://.godot/imported/btnProgramacionHover.png-f456ec503d2c288585a91c294240f41f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/images/buttons/credits_buttons/btnProgramacionHover.png"
-dest_files=["res://.godot/imported/btnProgramacionHover.png-0dd6ef8b13e433cb7594bc212cec3ed7.ctex"]
+source_file="res://menus/images/Buttons/credits_buttons/btnProgramacionHover.png"
+dest_files=["res://.godot/imported/btnProgramacionHover.png-f456ec503d2c288585a91c294240f41f.ctex"]
 
 [params]
 

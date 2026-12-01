@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnjw06qmxwshx"
-path="res://.godot/imported/btnVolverPresionado.png-6a586560f5ae994f4c39be123e453707.ctex"
+path="res://.godot/imported/btnVolverPresionado.png-f7d452a8a9ea761cf1fc1ef5946adf2e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/images/buttons/btnVolverPresionado.png"
-dest_files=["res://.godot/imported/btnVolverPresionado.png-6a586560f5ae994f4c39be123e453707.ctex"]
+source_file="res://menus/images/Buttons/btnVolverPresionado.png"
+dest_files=["res://.godot/imported/btnVolverPresionado.png-f7d452a8a9ea761cf1fc1ef5946adf2e.ctex"]
 
 [params]
 
