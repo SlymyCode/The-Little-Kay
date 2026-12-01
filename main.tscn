@@ -12,7 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://b5c6004mwgc0d" path="res://levels/level_3_new.tscn" id="6_level_3_new"]
 [ext_resource type="Script" uid="uid://beahke065ujik" path="res://effects/pixel_perfect_layer.gd" id="7_5vw27"]
 [ext_resource type="PackedScene" uid="uid://c7v4d3rucmswa" path="res://levels/level_4.tscn" id="7_level_4"]
+[ext_resource type="PackedScene" uid="uid://say6vsrrf5a8" path="res://levels/level_6.tscn" id="7_level_6"]
 [ext_resource type="PackedScene" uid="uid://2j0ny3fj0sjr" path="res://levels/level_19.tscn" id="7_level_19"]
+[ext_resource type="PackedScene" uid="uid://dlfehbee750pu" path="res://levels/level_23.tscn" id="7_level_23"]
 [ext_resource type="PackedScene" uid="uid://b40g5d38ju60u" path="res://levels/level_12.tscn" id="8_getpj"]
 [ext_resource type="Shader" uid="uid://pmk64oy02q7g" path="res://effects/fade.gdshader" id="8_kek77"]
 [ext_resource type="Texture2D" uid="uid://bf5cr6f5x861g" path="res://effects/game_palette.png" id="9_4c57u"]
@@ -41,7 +43,7 @@ shader_parameter/palette = ExtResource("9_4c57u")
 
 [node name="LevelController" type="Node" parent="." unique_id=885103477 node_paths=PackedStringArray("player", "fading_rect", "level_counter")]
 script = ExtResource("2_efxa6")
-levels = Array[PackedScene]([ExtResource("3_tutorial"), ExtResource("3_level_1_new"), ExtResource("4_level_2_new"), ExtResource("6_level_3_new"), ExtResource("7_level_4"), ExtResource("8_getpj"), ExtResource("7_level_19"), ExtResource("3_w48qg"), ExtResource("3_vivmo"), ExtResource("12_getpj")])
+levels = Array[PackedScene]([ExtResource("3_tutorial"), ExtResource("3_level_1_new"), ExtResource("4_level_2_new"), ExtResource("6_level_3_new"), ExtResource("7_level_4"), ExtResource("7_level_6"), ExtResource("8_getpj"), ExtResource("7_level_19"), ExtResource("3_w48qg"), ExtResource("3_vivmo"), ExtResource("12_getpj"), ExtResource("7_level_23")])
 player = NodePath("../PlayerKay")
 fading_rect = NodePath("../FadingLayer/FadingRect")
 level_counter = NodePath("../FadingLayer/FadingRect/LevelCounter")

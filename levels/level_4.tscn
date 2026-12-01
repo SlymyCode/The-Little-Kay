@@ -138,6 +138,13 @@ position = Vector2(1367, 79)
 [node name="FrostPlant" parent="." unique_id=545676035 instance=ExtResource("13_5oqfd")]
 position = Vector2(526, 16)
 
+[node name="FrostPlant3" parent="." unique_id=5126424 instance=ExtResource("13_5oqfd")]
+position = Vector2(1832, 37)
+landing_distance = 86.0
+landing_spread = 17.0
+arc_height = 37.0
+shot_gravity = 570.0
+
 [node name="Plant" parent="." unique_id=331965848 instance=ExtResource("14_8mt0c")]
 position = Vector2(840, 119)
 
@@ -149,3 +156,9 @@ position = Vector2(1273, 112)
 
 [node name="MortarPlant2" parent="." unique_id=1585187150 instance=ExtResource("15_dp2yl")]
 position = Vector2(1557, 145)
+
+[node name="MortarPlant3" parent="." unique_id=1442321791 instance=ExtResource("15_dp2yl")]
+position = Vector2(1888, 144)
+arc_height = 21.0
+attack_speed = 1.2730000000000001
+reload_time = 1.0

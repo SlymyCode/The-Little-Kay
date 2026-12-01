@@ -320,6 +320,7 @@ duration = 15.0
 [node name="InvincibilityPotion" parent="." unique_id=5898993 instance=ExtResource("13_smpap")]
 position = Vector2(395, 163)
 duration = 13.0
+respawn_time = 8.0
 
 [node name="Checkpoint" parent="." unique_id=1895954685 instance=ExtResource("12_coyvl")]
 position = Vector2(834, 144)

@@ -71,7 +71,6 @@ size = Vector2(2030, 600)
 [node name="HorizontalPlatform" parent="." unique_id=1638877139 instance=ExtResource("10_qhnv2")]
 position = Vector2(344, 136)
 distance = 175.0
-wait_time = 0.25
 speed = 80.0
 
 [node name="HorizontalPlatform2" parent="." unique_id=31020036 instance=ExtResource("10_qhnv2")]

@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" path="res://entities/interactables/fall_zone/fall_zone.tscn" id="19_eicx0"]
 [ext_resource type="PackedScene" uid="uid://caxe6vmjkbk8x" path="res://entities/interactables/potions/speed_potion/speed_potion.tscn" id="21_p13ku"]
 [ext_resource type="PackedScene" uid="uid://bxgvskyvq2l36" path="res://entities/enemies/candle/candle.tscn" id="23_bxfam"]
-[ext_resource type="PackedScene" uid="uid://4jgy1a0c87dj" path="res://entities/enemies/bush/bush.tscn" id="25_wchbw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dfjjl"]
 radius = 26.019224
@@ -596,9 +595,6 @@ array_count = 12
 [node name="Plant" parent="." unique_id=331965848 instance=ExtResource("10_tfbpk")]
 position = Vector2(808, 164)
 
-[node name="Plant3" parent="." unique_id=1398478370 instance=ExtResource("10_tfbpk")]
-position = Vector2(1360, 163)
-
 [node name="Checkpoint" parent="." unique_id=1895954685 instance=ExtResource("13_eqck3")]
 position = Vector2(840, 139)
 
@@ -645,6 +641,3 @@ position = Vector2(2088, 164)
 
 [node name="Candle" parent="." unique_id=343651260 instance=ExtResource("23_bxfam")]
 position = Vector2(2168, 90)
-
-[node name="Bush" parent="." unique_id=604748203 instance=ExtResource("25_wchbw")]
-position = Vector2(2184, 176)
